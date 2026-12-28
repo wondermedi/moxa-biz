@@ -82,12 +82,16 @@
             background: #F0D060;
             border-radius: 4px;
         }
-        /* 로고 fallback */
-        .logo-fallback {
+        /* 로고 및 제품 이미지 fallback */
+        .logo-fallback,
+        .product-img-fallback {
             display: none;
         }
         img.broken-img + .logo-fallback {
             display: inline-flex;
+        }
+        img.broken-img + .product-img-fallback {
+            display: flex;
         }
     </style>
 </head>
@@ -109,7 +113,7 @@
             <!-- 데스크톱 네비게이션 -->
             <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-brand-charcoal">
                 <a href="#story" class="hover:text-brand-green transition-colors">브랜드 소개</a>
-                <a href="#products" class="hover:text-brand-green transition-colors">쑥뜸기 제품소개</a>
+                <a href="#products" class="hover:text-brand-green transition-colors">쑥뜸기 제품 소개</a>
                 <a href="#advantages" class="hover:text-brand-green transition-colors">창업 경쟁력</a>
                 <a href="#process" class="hover:text-brand-green transition-colors">창업 절차</a>
                 <a href="#faq" class="hover:text-brand-green transition-colors">자주 묻는 질문</a>
@@ -137,7 +141,7 @@
                 <span class="text-xs font-medium text-brand-muted">창업 안내</span>
             </div>
             <a href="#story" class="block px-3 py-2.5 rounded-lg text-brand-charcoal hover:bg-brand-cream font-medium mobile-nav-link">브랜드 소개</a>
-            <a href="#products" class="block px-3 py-2.5 rounded-lg text-brand-charcoal hover:bg-brand-cream font-medium mobile-nav-link">쑥뜸기 제품소개</a>
+            <a href="#products" class="block px-3 py-2.5 rounded-lg text-brand-charcoal hover:bg-brand-cream font-medium mobile-nav-link">쑥뜸기 제품 소개</a>
             <a href="#advantages" class="block px-3 py-2.5 rounded-lg text-brand-charcoal hover:bg-brand-cream font-medium mobile-nav-link">창업 경쟁력</a>
             <a href="#process" class="block px-3 py-2.5 rounded-lg text-brand-charcoal hover:bg-brand-cream font-medium mobile-nav-link">창업 절차</a>
             <a href="#faq" class="block px-3 py-2.5 rounded-lg text-brand-charcoal hover:bg-brand-cream font-medium mobile-nav-link">자주 묻는 질문</a>
@@ -218,7 +222,6 @@
     <section id="story" class="py-20 md:py-28 bg-brand-cream">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center fade-up">
-                <!-- 좌측 타이틀 & 핵심 메시지 -->
                 <div class="lg:col-span-5">
                     <span class="inline-block px-3 py-1 rounded-full bg-brand-goldSoft text-brand-greenDark font-bold text-xs tracking-wider mb-3">
                         인사말 · BRAND STORY
@@ -239,7 +242,6 @@
                     </div>
                 </div>
 
-                <!-- 우측 스토리 카드 3단 -->
                 <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div class="bg-white rounded-3xl p-6 border border-brand-beige shadow-sm hover:border-brand-gold transition-all">
                         <div class="w-11 h-11 rounded-xl bg-brand-goldSoft text-brand-greenDark font-extrabold flex items-center justify-center mb-4">01</div>
@@ -287,55 +289,36 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5 fade-up">
-                <!-- 경쟁력 1 -->
                 <div class="bg-brand-cream rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">
-                        1
-                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">1</div>
                     <h3 class="font-bold text-base text-brand-green mb-2.5">무연·저위험<br>기술력</h3>
                     <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
                         오랜 자체 연구개발과 현장 노하우로 연기·화상 부담을 줄여 쾌적한 실내 환경에서 안심하고 운영할 수 있습니다.
                     </p>
                 </div>
-
-                <!-- 경쟁력 2 -->
                 <div class="bg-brand-cream rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">
-                        2
-                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">2</div>
                     <h3 class="font-bold text-base text-brand-green mb-2.5">초보자도 쉬운<br>1인 운영</h3>
                     <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
                         복잡한 인력 관리 없이 예약제 1인 샵 또는 기존 뷰티·피부샵 내 샵인샵으로 소자본 창업이 가능합니다.
                     </p>
                 </div>
-
-                <!-- 경쟁력 3 -->
                 <div class="bg-brand-cream rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">
-                        3
-                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">3</div>
                     <h3 class="font-bold text-base text-brand-green mb-2.5">검증된 전국<br>창업 노하우</h3>
                     <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
                         오랜 현장 운영 경험을 바탕으로 기기 세팅, 고객 응대, 예약 운영의 실전 노하우를 전수합니다.
                     </p>
                 </div>
-
-                <!-- 경쟁력 4 -->
                 <div class="bg-brand-cream rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">
-                        4
-                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">4</div>
                     <h3 class="font-bold text-base text-brand-green mb-2.5">마진을 높이는<br>소모품 공급 구조</h3>
                     <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
                         본사 직접 유통으로 쑥봉 등 필수 소모품을 안정적이고 합리적인 조건으로 지속 공급합니다.
                     </p>
                 </div>
-
-                <!-- 경쟁력 5 -->
                 <div class="bg-brand-cream rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">
-                        5
-                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">5</div>
                     <h3 class="font-bold text-base text-brand-green mb-2.5">전신 케어<br>풀 라인업</h3>
                     <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
                         복부·등·하체·손·발·전신 쑥뜸침대까지 10종 전용 기기로 다양한 고객 맞춤 코스를 구성합니다.
@@ -345,7 +328,7 @@
         </div>
     </section>
 
-    <!-- 5. Interactive Filterable Product Showcase (9 Products + 2 Callout Cards) -->
+    <!-- 5. Interactive Filterable Product Showcase -->
     <section id="products" class="py-20 md:py-28 bg-brand-cream">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10 fade-up">
@@ -353,7 +336,7 @@
                     PRODUCT LINEUP
                 </span>
                 <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-green mb-4">
-                    쑥뜸기 · 좌훈기 제품소개
+                    쑥뜸기 제품 소개
                 </h2>
                 <p class="text-brand-muted text-sm sm:text-base">
                     가정용부터 전문 웰니스 센터용까지, 부위별로 특화된 10종 핵심 기기 라인업을 확인하세요.
@@ -362,16 +345,16 @@
 
             <!-- 카테고리 필터 탭 -->
             <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 fade-up" id="product-tabs">
-                <button data-filter="all" class="tab-btn active px-5 sm:px-6 py-2.5 rounded-full text-sm font-bold bg-brand-gold text-brand-greenDark shadow-sm ring-1 ring-brand-gold/60 transition-all">
+                <button type="button" data-filter="all" class="tab-btn active px-5 sm:px-6 py-2.5 rounded-full text-sm font-bold bg-brand-gold text-brand-greenDark shadow-sm ring-1 ring-brand-gold/60 transition-all">
                     전체 (10)
                 </button>
-                <button data-filter="moxa" class="tab-btn px-5 sm:px-6 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-charcoal border border-brand-beige hover:border-brand-gold transition-all">
-                    주요 쑥뜸기 (4)
+                <button type="button" data-filter="moxa" class="tab-btn px-5 sm:px-6 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-charcoal border border-brand-beige hover:border-brand-gold transition-all">
+                    주요 쑥뜸기 (5)
                 </button>
-                <button data-filter="sitz" class="tab-btn px-5 sm:px-6 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-charcoal border border-brand-beige hover:border-brand-gold transition-all">
-                    좌훈기 (2)
+                <button type="button" data-filter="sitz" class="tab-btn px-5 sm:px-6 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-charcoal border border-brand-beige hover:border-brand-gold transition-all">
+                    좌훈기 (1)
                 </button>
-                <button data-filter="special" class="tab-btn px-5 sm:px-6 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-charcoal border border-brand-beige hover:border-brand-gold transition-all">
+                <button type="button" data-filter="special" class="tab-btn px-5 sm:px-6 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-charcoal border border-brand-beige hover:border-brand-gold transition-all">
                     특화·베드 (4)
                 </button>
             </div>
@@ -379,143 +362,173 @@
             <!-- 10종 제품 그리드 -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 fade-up" id="product-grid">
                 <!-- 1. 구행쑥뜸기(9구) -->
-                <div class="product-card bg-white rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all" data-category="moxa">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-green text-white text-[11px] font-bold">9구</span>
+                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="moxa">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">9구</span>
                         <span class="text-xs font-semibold text-brand-greenLight">주요 쑥뜸기</span>
                     </div>
+                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
+                        <img src="구행쑥뜸기.jpg" alt="구행쑥뜸기" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
+                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
+                            <span class="text-2xl">🔥</span><span>구행쑥뜸기.jpg</span>
+                        </div>
+                    </div>
                     <h3 class="font-bold text-lg text-brand-green mb-1">구행쑥뜸기</h3>
-                    <div class="inline-block px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-3">배 · 등부</div>
+                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">배 · 등부</div>
                     <p class="text-xs text-brand-muted leading-relaxed">넓은 면적의 배·등 부위에 깊고 고른 온기를 전달하는 프리미엄 다구 쑥뜸기입니다.</p>
                 </div>
 
                 <!-- 2. 오행쑥뜸기(5구) -->
-                <div class="product-card bg-white rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all" data-category="moxa">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-gold text-brand-greenDark text-[11px] font-bold">5구 BEST</span>
+                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="moxa">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">5구</span>
                         <span class="text-xs font-semibold text-brand-greenLight">주요 쑥뜸기</span>
                     </div>
+                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
+                        <img src="오행쑥뜸기.jpg" alt="오행쑥뜸기" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
+                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
+                            <span class="text-2xl">🔥</span><span>오행쑥뜸기.jpg</span>
+                        </div>
+                    </div>
                     <h3 class="font-bold text-lg text-brand-green mb-1">오행쑥뜸기</h3>
-                    <div class="inline-block px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-3">복부전용</div>
+                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">복부전용</div>
                     <p class="text-xs text-brand-muted leading-relaxed">복부 집중 관리에 최적화된 베스트셀러 기기로, 창업 매장 케어와 홈케어 모두 인기가 높습니다.</p>
                 </div>
 
                 <!-- 3. 폐·유방쑥뜸기(1구) -->
-                <div class="product-card bg-white rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all" data-category="moxa">
-                    <div class="flex items-center justify-between mb-4">
+                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="moxa">
+                    <div class="flex items-center justify-between mb-3">
                         <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">1구</span>
                         <span class="text-xs font-semibold text-brand-greenLight">주요 쑥뜸기</span>
                     </div>
+                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
+                        <img src="폐유방.jpg" alt="폐·유방쑥뜸기" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
+                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
+                            <span class="text-2xl">🔥</span><span>폐유방.jpg</span>
+                        </div>
+                    </div>
                     <h3 class="font-bold text-lg text-brand-green mb-1">폐·유방쑥뜸기</h3>
-                    <div class="inline-block px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-3">가슴 · 폐</div>
+                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">가슴 · 폐</div>
                     <p class="text-xs text-brand-muted leading-relaxed">가슴과 폐 부위에 세심하게 온열 케어를 진행할 수 있도록 설계된 전용 1구 기기입니다.</p>
                 </div>
 
-                <!-- 5. 음양쑥뜸기(2구) -->
-                <div class="product-card bg-white rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all" data-category="moxa">
-                    <div class="flex items-center justify-between mb-4">
+                <!-- 4. 음양쑥뜸기(2구) -->
+                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="moxa">
+                    <div class="flex items-center justify-between mb-3">
                         <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">2구</span>
                         <span class="text-xs font-semibold text-brand-greenLight">주요 쑥뜸기</span>
                     </div>
+                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
+                        <img src="음양.jpg" alt="음양쑥뜸기" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
+                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
+                            <span class="text-2xl">🔥</span><span>음양.jpg</span>
+                        </div>
+                    </div>
                     <h3 class="font-bold text-lg text-brand-green mb-1">음양쑥뜸기</h3>
-                    <div class="inline-block px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-3">무릎 · 머리부위 등(전신)</div>
+                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">무릎 · 머리부위 등(전신)</div>
                     <p class="text-xs text-brand-muted leading-relaxed">무릎, 머리부위 등 다양한 전신 부위에 유연하게 활용 가능한 다목적 2구 쑥뜸기입니다.</p>
                 </div>
 
-                <!-- 6. 오행좌훈기(2구) -->
-                <div class="product-card bg-white rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all" data-category="sitz">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-gold text-brand-greenDark text-[11px] font-bold">2구 BEST</span>
+                <!-- 5. 만능뜸기 -->
+                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="moxa">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">멀티형</span>
+                        <span class="text-xs font-semibold text-brand-greenLight">주요 쑥뜸기</span>
+                    </div>
+                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
+                        <img src="만능.jpg" alt="만능뜸기" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
+                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
+                            <span class="text-2xl">✨</span><span>만능.jpg</span>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg text-brand-green mb-1">만능뜸기</h3>
+                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">부위별</div>
+                    <p class="text-xs text-brand-muted leading-relaxed">다양한 국소 부위에 간편하게 맞춰 사용할 수 있는 실용적인 부위별 쑥뜸기입니다.</p>
+                </div>
+
+                <!-- 6. 오행좌훈기(도자기) -->
+                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="sitz">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">좌훈</span>
                         <span class="text-xs font-semibold text-brand-greenLight">좌훈기</span>
                     </div>
+                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
+                        <img src="좌훈기_도자기.jpg" alt="오행좌훈기(도자기)" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
+                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
+                            <span class="text-2xl">♨️</span><span>좌훈기_도자기.jpg</span>
+                        </div>
+                    </div>
                     <h3 class="font-bold text-lg text-brand-green mb-1">오행좌훈기</h3>
-                    <div class="inline-block px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-3">하복부(자궁·전립선·항문)</div>
+                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">하복부(자궁·전립선·항문)</div>
                     <p class="text-xs text-brand-muted leading-relaxed">하복부 깊은 곳까지 따뜻한 온기를 전달해 여성 및 중장년 고객의 재방문을 이끕니다.</p>
                 </div>
 
                 <!-- 7. 발뜸기 -->
-                <div class="product-card bg-white rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all" data-category="special">
-                    <div class="flex items-center justify-between mb-4">
+                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="special">
+                    <div class="flex items-center justify-between mb-3">
                         <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">발 전용</span>
                         <span class="text-xs font-semibold text-brand-greenLight">특화·베드</span>
                     </div>
+                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
+                        <img src="발뜸기.jpg" alt="발뜸기" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
+                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
+                            <span class="text-2xl">🦶</span><span>발뜸기.jpg</span>
+                        </div>
+                    </div>
                     <h3 class="font-bold text-lg text-brand-green mb-1">발뜸기</h3>
-                    <div class="inline-block px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-3">발전용</div>
+                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">발전용</div>
                     <p class="text-xs text-brand-muted leading-relaxed">손발이 차고 저린 고객을 위한 발 전용 온열 기기로, 복합 코스 구성에 효과적입니다.</p>
                 </div>
 
-                <!-- 8. 손뜸기(4구) -->
-                <div class="product-card bg-white rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all" data-category="special">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">4구 손 전용</span>
+                <!-- 8. 손뜸기 -->
+                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="special">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">손 전용</span>
                         <span class="text-xs font-semibold text-brand-greenLight">특화·베드</span>
+                    </div>
+                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
+                        <img src="손뜸기.jpg" alt="손뜸기" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
+                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
+                            <span class="text-2xl">🤲</span><span>손뜸기.jpg</span>
+                        </div>
                     </div>
                     <h3 class="font-bold text-lg text-brand-green mb-1">손뜸기</h3>
-                    <div class="inline-block px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-3">손전용</div>
-                    <p class="text-xs text-brand-muted leading-relaxed">손이 차갑거나 시린 고객을 위한 4구 손 전용 온열 기기로, 발뜸기와 함께 구성하기 좋습니다.</p>
+                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">손전용</div>
+                    <p class="text-xs text-brand-muted leading-relaxed">손이 차갑거나 시린 고객을 위한 손 전용 온열 기기로, 발뜸기와 함께 구성하기 좋습니다.</p>
                 </div>
 
-                <!-- 9. 쑥뜸침대(8구) -->
-                <div class="product-card bg-white rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all" data-category="special">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-green text-white text-[11px] font-bold">8구 VIP</span>
+                <!-- 9. 전신베드(쑥뜸침대) -->
+                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="special">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">전신형</span>
                         <span class="text-xs font-semibold text-brand-greenLight">특화·베드</span>
                     </div>
-                    <h3 class="font-bold text-lg text-brand-green mb-1">쑥뜸침대</h3>
-                    <div class="inline-block px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-3">허리 · 어깨부위</div>
-                    <p class="text-xs text-brand-muted leading-relaxed">누워서 편안하게 허리·어깨 온열 케어를 받는 프리미엄 베드형 핵심 설비입니다.</p>
-                </div>
-
-                <!-- 10. 만능뜸기 -->
-                <div class="product-card bg-white rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all" data-category="special">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-gold text-brand-greenDark text-[11px] font-bold">멀티형</span>
-                        <span class="text-xs font-semibold text-brand-greenLight">특화·베드</span>
-                    </div>
-                    <h3 class="font-bold text-lg text-brand-green mb-1">만능뜸기</h3>
-                    <div class="inline-block px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-3">부위별</div>
-                    <p class="text-xs text-brand-muted leading-relaxed">다양한 국소 부위에 간편하게 맞춰 사용할 수 있는 실용적인 부위별 쑥뜸기입니다.</p>
-                </div>
-            </div>
-
-            <!-- 추천 대상 Callout Cards (2개) -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-12 fade-up">
-                <!-- Callout 1: 쑥뜸명가 쑥뜸기 추천 대상 -->
-                <div class="bg-white rounded-3xl p-7 sm:p-8 border-2 border-brand-green/15 shadow-sm">
-                    <div class="flex items-center gap-3 mb-5">
-                        <span class="w-10 h-10 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center font-bold">✓</span>
-                        <h3 class="text-lg sm:text-xl font-extrabold text-brand-green">쑥뜸명가 쑥뜸기 이런 분들께 권해드립니다</h3>
-                    </div>
-                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-brand-charcoal">
-                        <li class="flex items-start gap-2"><span class="text-brand-greenLight font-bold">•</span>수술 후유증이나 만성질환으로 고생하는 분</li>
-                        <li class="flex items-start gap-2"><span class="text-brand-greenLight font-bold">•</span>손발이 차고 몸이 냉하며 저린 분</li>
-                        <li class="flex items-start gap-2"><span class="text-brand-greenLight font-bold">•</span>위나 장이 약해 불편함을 느끼는 분</li>
-                        <li class="flex items-start gap-2"><span class="text-brand-greenLight font-bold">•</span>속이 더부룩하고 답답한 분</li>
-                        <li class="flex items-start gap-2"><span class="text-brand-greenLight font-bold">•</span>무릎, 허리, 어깨 관리가 필요한 분</li>
-                        <li class="flex items-start gap-2"><span class="text-brand-greenLight font-bold">•</span>피부미용, 다이어트에 관심 있는 분</li>
-                        <li class="flex items-start gap-2"><span class="text-brand-greenLight font-bold">•</span>생리불순, 생리통으로 고민하는 분</li>
-                        <li class="flex items-start gap-2"><span class="text-brand-greenLight font-bold">•</span>자궁·회음부(전립선) 온열 관리가 필요한 분</li>
-                    </ul>
-                </div>
-
-                <!-- Callout 2: 오행좌훈기 추천 대상 -->
-                <div class="bg-brand-green text-white rounded-3xl p-7 sm:p-8 shadow-md relative overflow-hidden">
-                    <div class="absolute -right-10 -bottom-10 w-40 h-40 rounded-full bg-brand-gold/15 blur-2xl pointer-events-none"></div>
-                    <div class="relative z-10">
-                        <div class="flex items-center gap-3 mb-5">
-                            <span class="w-10 h-10 rounded-xl bg-brand-gold text-brand-greenDark flex items-center justify-center font-extrabold">★</span>
-                            <h3 class="text-lg sm:text-xl font-extrabold text-brand-goldSoft">오행좌훈기 추천 대상</h3>
+                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
+                        <img src="전신베드.jpg" alt="전신베드(쑥뜸침대)" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
+                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
+                            <span class="text-2xl">🛏️</span><span>전신베드.jpg</span>
                         </div>
-                        <ul class="space-y-3 text-sm sm:text-base text-white/95">
-                            <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span>빛깔이 거무스름한 빛을 띠면서 생리가 불순한 분</li>
-                            <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span>아랫배만 불룩하게 나와 고민이신 분</li>
-                            <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span>뾰루지 같은 피부 트러블이 잦은 분</li>
-                            <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span>갑자기 체중이 늘어 하복부 온열 관리가 필요한 분</li>
-                        </ul>
-                        <p class="mt-5 pt-4 border-t border-white/15 text-xs text-brand-goldSoft/90">
-                            ※ 본 안내는 전통 웰니스·온열 관리 목적의 일반 정보이며, 질병의 진단·치료를 대신하지 않습니다.
-                        </p>
                     </div>
+                    <h3 class="font-bold text-lg text-brand-green mb-1">전신베드(쑥뜸침대)</h3>
+                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">허리 · 어깨 · 전신</div>
+                    <p class="text-xs text-brand-muted leading-relaxed">누워서 편안하게 허리·어깨 및 전신 온열 케어를 받는 프리미엄 베드형 핵심 설비입니다.</p>
+                </div>
+
+                <!-- 10. 겸용베드 -->
+                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="special">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">겸용형</span>
+                        <span class="text-xs font-semibold text-brand-greenLight">특화·베드</span>
+                    </div>
+                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
+                        <img src="겸용베드.jpg" alt="겸용베드" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
+                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
+                            <span class="text-2xl">🛏️</span><span>겸용베드.jpg</span>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg text-brand-green mb-1">겸용베드</h3>
+                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">다목적 · 베드</div>
+                    <p class="text-xs text-brand-muted leading-relaxed">일반 관리와 쑥뜸 온열 케어를 겸용으로 활용할 수 있는 실용적인 베드형 설비입니다.</p>
                 </div>
             </div>
         </div>
@@ -537,7 +550,6 @@
             </div>
 
             <div class="relative fade-up">
-                <!-- 데스크톱 연결선 -->
                 <div class="hidden lg:block absolute top-11 left-[10%] right-[10%] h-1 bg-brand-gold/70 rounded-full"></div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
@@ -587,7 +599,6 @@
             </div>
 
             <div class="space-y-4 fade-up" id="faq-list">
-                <!-- FAQ 1: 1인 운영 가능 여부 -->
                 <div class="faq-item bg-white rounded-2xl border border-brand-beige overflow-hidden shadow-sm">
                     <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-green hover:text-brand-greenLight transition-colors">
                         <span>Q. 경력이 없는 초보자도 1인 운영이 가능한가요?</span>
@@ -602,7 +613,6 @@
                     </div>
                 </div>
 
-                <!-- FAQ 2: 기기·소모품 공급 -->
                 <div class="faq-item bg-white rounded-2xl border border-brand-beige overflow-hidden shadow-sm">
                     <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-green hover:text-brand-greenLight transition-colors">
                         <span>Q. 기기 및 쑥봉 등 소모품은 어떻게 공급받나요?</span>
@@ -617,7 +627,6 @@
                     </div>
                 </div>
 
-                <!-- FAQ 3: 교육 지원 -->
                 <div class="faq-item bg-white rounded-2xl border border-brand-beige overflow-hidden shadow-sm">
                     <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-green hover:text-brand-greenLight transition-colors">
                         <span>Q. 오픈 전 본사 교육 지원은 어떻게 진행되나요?</span>
@@ -632,7 +641,6 @@
                     </div>
                 </div>
 
-                <!-- FAQ 4: 점포 조건 -->
                 <div class="faq-item bg-white rounded-2xl border border-brand-beige overflow-hidden shadow-sm">
                     <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-green hover:text-brand-greenLight transition-colors">
                         <span>Q. 별도 큰 매장이 꼭 필요한가요? 점포 조건이 궁금합니다.</span>
@@ -670,10 +678,9 @@
 
                         <div class="space-y-4 text-sm border-t border-white/15 pt-6">
                             <div>
-                                <div class="text-brand-gold text-xs font-semibold mb-0.5">상호</div>
-                                <div class="font-medium">쑥뜸명가</div>
-                    <p class="text-xs text-white/70 hidden sm:block">전통 쑥뜸·온열 힐링 샵 창업 안내</p>
-                </div>
+                                <div class="text-base font-bold text-white">쑥뜸명가</div>
+                                <p class="text-xs text-white/70 hidden sm:block mt-0.5">전통 쑥뜸·온열 힐링 샵 창업 안내</p>
+                            </div>
                             <div>
                                 <div class="text-brand-gold text-xs font-semibold mb-0.5">대표 전화</div>
                                 <a href="tel:1600-7886" class="text-xl font-extrabold hover:text-brand-gold transition-colors">1600-7886</a>
@@ -688,7 +695,7 @@
                             </div>
                             <div>
                                 <div class="text-brand-gold text-xs font-semibold mb-0.5">CS 상담시간</div>
-                                <div class="text-white/90">평일 11:00 ~ 17:00</div>
+                                <div class="text-white/90">평일 10:00 ~ 17:00</div>
                             </div>
                         </div>
                     </div>
@@ -790,9 +797,9 @@
                 </a>
             </div>
             <div class="pt-6 text-xs text-white/70 space-y-1.5 leading-relaxed">
-                <p>상호: 쑥뜸명가 | 대표자명: 장상민 | 사업자등록번호: 287-14-02446 | 통신판매업신고번호: 제2024-서울송파-2534호</p>
+                <p>상호: 원더메디 (쑥뜸명가) | 대표자명: 장상민 | 사업자등록번호: 287-14-02446 | 통신판매업신고번호: 제2024-서울송파-2534호</p>
                 <p>사업장 주소: 서울특별시 송파구 충민로 10 (문정동) 가든파이브툴 3층 D-19호</p>
-                <p>대표 전화: 1600-7886 | 이메일: wondermedi@naver.com | CS 상담시간: 11:00 ~ 17:00</p>
+                <p>대표 전화: 1600-7886 | 이메일: wondermedi@naver.com | CS 상담시간: 평일 10:00 ~ 17:00</p>
                 <p class="pt-2 text-white/45">© 쑥뜸명가. All Rights Reserved.</p>
             </div>
         </div>
@@ -853,26 +860,33 @@
             const mobileMenu = document.getElementById('mobile-menu');
             const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
                 });
-            });
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
 
             // 2. 스크롤 등장 애니메이션
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1 });
+            const fadeEls = document.querySelectorAll('.fade-up');
+            if ('IntersectionObserver' in window && fadeEls.length > 0) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
 
-            document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+                fadeEls.forEach(el => observer.observe(el));
+            } else {
+                fadeEls.forEach(el => el.classList.add('visible'));
+            }
 
             // 3. 제품 카테고리 필터 탭
             const tabBtns = document.querySelectorAll('.tab-btn');
@@ -902,13 +916,15 @@
             const faqItems = document.querySelectorAll('.faq-item');
             faqItems.forEach(item => {
                 const toggleBtn = item.querySelector('.faq-toggle');
-                toggleBtn.addEventListener('click', () => {
-                    const isActive = item.classList.contains('active');
-                    faqItems.forEach(other => other.classList.remove('active'));
-                    if (!isActive) {
-                        item.classList.add('active');
-                    }
-                });
+                if (toggleBtn) {
+                    toggleBtn.addEventListener('click', () => {
+                        const isActive = item.classList.contains('active');
+                        faqItems.forEach(other => other.classList.remove('active'));
+                        if (!isActive) {
+                            item.classList.add('active');
+                        }
+                    });
+                }
             });
 
             // 5. 창업 상담 폼 직접 전송 (Formspree)
@@ -918,45 +934,50 @@
             const successModal = document.getElementById('success-modal');
             const closeModalBtn = document.getElementById('close-modal-btn');
 
-            consultForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                formError.classList.add('hidden');
+            if (consultForm && submitBtn) {
+                consultForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    if (formError) formError.classList.add('hidden');
 
-                // 중복 전송 방지 및 로딩 상태 표시
-                const originalText = submitBtn.textContent;
-                submitBtn.disabled = true;
-                submitBtn.textContent = '전송 중입니다...';
+                    const originalText = submitBtn.textContent;
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = '전송 중입니다...';
 
-                try {
-                    const formData = new FormData(consultForm);
-                    const response = await fetch(FORMSPREE_ENDPOINT, {
-                        method: 'POST',
-                        body: formData,
-                        headers: { 'Accept': 'application/json' }
-                    });
+                    try {
+                        const formData = new FormData(consultForm);
+                        const response = await fetch(FORMSPREE_ENDPOINT, {
+                            method: 'POST',
+                            body: formData,
+                            headers: { 'Accept': 'application/json' }
+                        });
 
-                    if (response.ok) {
-                        successModal.classList.remove('hidden');
-                        consultForm.reset();
-                    } else {
-                        formError.classList.remove('hidden');
+                        if (response.ok) {
+                            if (successModal) successModal.classList.remove('hidden');
+                            consultForm.reset();
+                        } else if (formError) {
+                            formError.classList.remove('hidden');
+                        }
+                    } catch (err) {
+                        if (formError) formError.classList.remove('hidden');
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalText;
                     }
-                } catch (err) {
-                    formError.classList.remove('hidden');
-                } finally {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = originalText;
-                }
-            });
+                });
+            }
 
-            closeModalBtn.addEventListener('click', () => {
-                successModal.classList.add('hidden');
-            });
-            successModal.addEventListener('click', (e) => {
-                if (e.target === successModal) {
+            if (closeModalBtn && successModal) {
+                closeModalBtn.addEventListener('click', () => {
                     successModal.classList.add('hidden');
-                }
-            });
+                });
+            }
+            if (successModal) {
+                successModal.addEventListener('click', (e) => {
+                    if (e.target === successModal) {
+                        successModal.classList.add('hidden');
+                    }
+                });
+            }
         });
     </script>
 </body>
