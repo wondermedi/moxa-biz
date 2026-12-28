@@ -273,6 +273,55 @@
         </div>
     </section>
 
+    <!-- 3.5 Video Showcase Section -->
+    <section id="video" class="py-20 md:py-28 bg-brand-beige/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 fade-up">
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-goldSoft text-brand-greenDark font-bold text-xs tracking-wider mb-3">
+                    VIDEO
+                </span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-green mb-4">
+                    영상으로 만나는 쑥뜸명가
+                </h2>
+                <p class="text-brand-muted text-sm sm:text-base">
+                    쑥뜸명가의 차별화된 기술력과 생생한 온열 케어 현장을 영상으로 직접 확인해 보세요.
+                </p>
+            </div>
+
+            <div class="fade-up">
+                <div id="youtube-player-wrap" class="relative w-full aspect-video rounded-3xl overflow-hidden shadow-xl border-2 border-white bg-black">
+                    <!-- 미리보기 및 로컬(file://) 환경용 썸네일 플레이어 (실제 도메인에서는 유튜브 iframe으로 자동 전환) -->
+                    <a href="https://youtu.be/iZp1nws5zKg?si=2VMLaK8FQmahUWaf" target="_blank" rel="noopener noreferrer"
+                       class="group relative block w-full h-full">
+                        <img src="https://i.ytimg.com/vi/iZp1nws5zKg/maxresdefault.jpg"
+                             alt="쑥뜸명가 소개 영상 썸네일"
+                             class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/iZp1nws5zKg/hqdefault.jpg';">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors flex flex-col items-center justify-center gap-3">
+                            <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-red-600 group-hover:bg-red-500 text-white flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all">
+                                <svg class="w-8 h-8 sm:w-9 sm:h-9 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </span>
+                            <span class="px-4 py-1.5 rounded-full bg-black/65 text-white text-xs sm:text-sm font-semibold backdrop-blur-sm">
+                                유튜브에서 영상 재생하기
+                            </span>
+                        </div>
+                    </a>
+                </div>
+                <div class="mt-4 text-center">
+                    <a href="https://youtu.be/iZp1nws5zKg?si=2VMLaK8FQmahUWaf" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-brand-green hover:text-brand-greenLight transition-colors">
+                        <span>유튜브에서 큰 화면으로 보기</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- 4. 5 Startup Advantages Grid -->
     <section id="advantages" class="py-20 md:py-28 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -977,6 +1026,22 @@
                         successModal.classList.add('hidden');
                     }
                 });
+            }
+
+            // 6. 유튜브 임베드 처리 (실제 HTTPS/HTTP 도메인 접속 시 iframe 플레이어로 자동 전환)
+            const ytWrap = document.getElementById('youtube-player-wrap');
+            if (ytWrap && window.self === window.top && /^https?:$/.test(window.location.protocol)) {
+                ytWrap.innerHTML = `
+                    <iframe
+                        class="w-full h-full"
+                        src="https://www.youtube.com/embed/iZp1nws5zKg?rel=0"
+                        title="쑥뜸명가 소개 영상"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                `;
             }
         });
     </script>
