@@ -1,1047 +1,1703 @@
-<!DOCTYPE html>
-<html lang="ko" class="scroll-smooth">
+<!doctype html>
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>쑥뜸명가 | 소자본 1인 창업 안내</title>
-    <meta name="description" content="부담 없이 시작하는 1인 소자본 웰니스 창업, 쑥뜸명가 창업 안내 페이지입니다.">
-    <!-- 파비콘 (명가아이콘160.png) -->
-    <link rel="icon" type="image/png" href="명가아이콘160.png">
-
-    <!-- Pretendard Font -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="쑥뜸명가 창업센터. 브랜드 사용, 제품·장비, 선택형 교육과 창업 준비를 안내합니다.">
+    <title>쑥뜸명가 창업센터 | 나의 공간, 새로운 시작</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <!-- Pretendard Web Font -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            green: '#2E6F57',
-                            greenLight: '#439677',
-                            greenDark: '#225442',
-                            gold: '#F0D060',
-                            goldHover: '#E5BE3A',
-                            goldSoft: '#FFF4CC',
-                            cream: '#FAF8F3',
-                            beige: '#F2ECE1',
-                            charcoal: '#222222',
-                            muted: '#5A5A5A'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
     <style>
+        :root {
+            --green: #355c47;
+            --deep: #284736;
+            --sage: #6d8169;
+            --ink: #27362b;
+            --muted: #677064;
+            --cream: #f5f2e9;
+            --line: #d9dcd1;
+            --white: #fdfcf8;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 83px; }
         body {
-            background-color: #FAF8F3;
-            color: #222222;
-            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            margin: 0;
+            background: var(--white);
+            color: var(--ink);
+            font-family: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+            font-size: 16px;
+            line-height: 1.75;
+            word-break: keep-all;
             overflow-x: hidden;
         }
-        /* 스크롤 등장 애니메이션 */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        a { color: inherit; text-decoration: none; }
+        button, input, textarea, select { font: inherit; }
+        button, a { touch-action: manipulation; }
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
+            outline: 3px solid #9ba989;
+            outline-offset: 4px;
         }
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
+        h1, h2, h3, p { margin: 0; }
+        h1, h2 { letter-spacing: -.07em; line-height: 1.27; }
+        h3 { letter-spacing: -.035em; line-height: 1.45; }
+        p { color: var(--muted); }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: #fdfcf8f5;
+            border-bottom: 1px solid #e6e7df;
+            backdrop-filter: blur(10px);
         }
-        /* FAQ 아코디언 */
-        .faq-content {
-            max-height: 0;
+        .navwrap {
+            max-width: 1390px;
+            margin: auto;
+            padding: 18px 4.5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 1.15;
+            flex-shrink: 0;
+        }
+        .official-brand { display: flex; align-items: center; gap: 12px; }
+        .official-brand img { width: 148px; height: auto; display: block; }
+        .official-brand small {
+            margin: 0;
+            font-size: 13px;
+            letter-spacing: 0;
+            font-weight: 600;
+            color: #536357;
+            border-left: 1px solid #c9d1c7;
+            padding-left: 12px;
+            white-space: nowrap;
+        }
+        nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        nav a:hover, .textlink:hover { color: #77916c; }
+        .navcta {
+            padding: 9px 18px;
+            background: var(--green);
+            color: white !important;
+            border-radius: 9999px;
+            transition: background .2s ease;
+        }
+        .navcta:hover {
+            background: #46735b;
+            color: white !important;
+        }
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: 0;
+            font-size: 26px;
+            color: var(--green);
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 45% 55%;
+            min-height: 610px;
+            background: var(--cream);
+        }
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 75px 8% 75px max(7vw, 35px);
+        }
+        .eyebrow {
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: .12em;
+            color: #cad9bc;
+            display: block;
+            margin-bottom: 17px;
+        }
+        .eyebrow.dark, .hero .eyebrow { color: #657c59; }
+        .hero h1 {
+            font-size: clamp(44px, 5vw, 79px);
+            font-weight: 650;
+            line-height: 1.2;
+            margin-bottom: 26px;
+        }
+        .hero p { font-size: 18px; line-height: 1.85; }
+        .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 15px;
+            min-height: 51px;
+            padding: 12px 25px;
+            border-radius: 3px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background .2s, color .2s;
+        }
+        .primary { background: var(--green); color: white; }
+        .primary:hover { background: #46735b; }
+        .ghost, .outline { border-color: #758675; color: var(--green); background: transparent; }
+        .ghost:hover, .outline:hover { background: #e1e7da; }
+        .cream { background: var(--cream); color: var(--green); }
+        .hero-image {
+            position: relative;
+            background-color: #c7c5ad;
+            background-image: url('first.png');
+            background-position: center;
+            background-size: cover;
+            min-height: 300px;
+        }
+        .photo-note {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            font-size: 12px;
+            background: #ffffffd9;
+            padding: 4px 10px;
+            color: #465145;
+        }
+
+        /* Intro Strip */
+        .intro-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            max-width: 1050px;
+            margin: auto;
+            padding: 34px 5%;
+            text-align: center;
+        }
+        .intro-strip > div { display: grid; border-right: 1px solid var(--line); gap: 2px; }
+        .intro-strip > div:last-child { border: 0; }
+        .intro-strip span { font-size: 14px; color: var(--muted); }
+        .intro-strip strong { font-size: 25px; letter-spacing: -.06em; color: var(--green); }
+
+        /* Sections */
+        .section { padding: 90px max(7vw, 24px); scroll-margin-top: 84px; }
+        .section h2, .education h2, .contact h2 { font-size: clamp(31px, 3.3vw, 49px); margin-bottom: 20px; }
+        .section p { font-size: 16px; }
+        .tinted { background: #eef0e9; }
+        .cream-bg { background: var(--cream); }
+        .center { text-align: center; margin: 0 auto 40px; max-width: 740px; }
+
+        /* Alternating Section Backgrounds */
+        #about { background: #fdfcf8; }
+        #video { background: #f4efe4; }
+        #advantages { background: #eef2ec; }
+        #products { background: #fdfcf8; }
+        #cost { background: #faf8f3; }
+        #process { background: #fdfcf8; }
+        #faq { background: #eef2ec; }
+        #contact { background: #284736; }
+
+        /* Keep cards crisp white inside tinted/cream sections */
+        #advantages .cards article,
+        #faq details {
+            background: #ffffff;
+            border-color: #dce2d8;
+        }
+        #faq .faq-list { border-top-color: #b7c2b2; }
+        #faq details {
+            padding: 0 20px;
+            margin-bottom: 10px;
+            border: 1px solid #e0e3d8;
+            border-radius: 6px;
+        }
+        #faq summary { padding: 18px 32px 18px 0; }
+        #faq summary:after { top: 14px; }
+        #faq details p { padding: 0 20px 18px 0; }
+
+        /* About */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 7%;
+            max-width: 1500px;
+            margin: auto;
+        }
+        .official-products {
+            background: #f6f5ef;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            padding: 12px;
+            align-items: center;
+            min-height: 320px;
+        }
+        .official-products figure {
+            background: white;
+            margin: 0;
+            padding: 14px;
+            text-align: center;
+            min-width: 0;
+        }
+        .official-products img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1;
+            object-fit: contain;
+        }
+        .official-products figcaption { padding: 13px 0; font-size: 14px; color: #566855; }
+        .about p + p { margin-top: 15px; }
+        .textlink {
+            display: inline-block;
+            color: var(--green);
+            border-bottom: 1px solid;
+            padding-bottom: 3px;
+            margin-top: 24px;
+            font-weight: 700;
+        }
+        .brand-quote {
+            margin-top: 24px;
+            padding: 18px 20px;
+            background: var(--cream);
+            border-left: 4px solid var(--green);
+            border-radius: 0 4px 4px 0;
+        }
+        .brand-quote strong {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--green);
+            margin-bottom: 6px;
+        }
+        .brand-quote p {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--ink);
+        }
+        .brand-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+        /* Brand Video Section */
+        .video-wrap {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+        .video-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 6px;
             overflow: hidden;
-            transition: max-height 0.35s ease-out;
+            background: #1a3026;
+            border: 1px solid var(--line);
+            box-shadow: 0 14px 36px -16px rgba(26, 48, 38, 0.25);
         }
-        .faq-item.active {
-            border-color: #F0D060;
-            box-shadow: 0 8px 24px -6px rgba(240, 208, 96, 0.35);
+        .video-container iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
         }
-        .faq-item.active .faq-content {
-            max-height: 360px;
+        .video-fallback {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 100%;
         }
-        .faq-item.active .faq-icon {
-            transform: rotate(180deg);
+        .video-fallback img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0.9;
+            transition: transform .4s ease, opacity .3s ease;
         }
-        /* 커스텀 스크롤바 */
-        ::-webkit-scrollbar {
-            width: 8px;
+        .video-fallback:hover img { transform: scale(1.03); opacity: 1; }
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 48, 38, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            transition: background .25s;
         }
-        ::-webkit-scrollbar-track {
-            background: #FAF8F3;
+        .video-fallback:hover .video-overlay { background: rgba(26, 48, 38, 0.22); }
+        .play-btn {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #c83226;
+            color: #fff;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            transition: transform .2s ease, background .2s ease;
         }
-        ::-webkit-scrollbar-thumb {
-            background: #F0D060;
+        .video-fallback:hover .play-btn { transform: scale(1.08); background: #e03a2d; }
+        .play-label {
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 999px;
+            backdrop-filter: blur(4px);
+        }
+        .video-caption {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 14px;
+        }
+
+        /* Advantages Cards */
+        .cards { display: grid; gap: 18px; max-width: 1350px; margin: auto; }
+        .three { grid-template-columns: repeat(3, 1fr); }
+        .cards article {
+            background: var(--white);
+            border: 1px solid #e0e3d8;
+            padding: 32px 28px;
+            min-height: 200px;
+        }
+        .cards h3 { font-size: 22px; margin: 18px 0 9px; }
+        .lineicon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: #e9efe9;
+            color: var(--green);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #d7e2d7;
+        }
+        .lineicon svg {
+            width: 26px;
+            height: 26px;
+            display: block;
+            stroke: var(--green);
+            stroke-width: 1.8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Cost List */
+        .split-head {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 5%;
+            align-items: end;
+            margin-bottom: 32px;
+        }
+        .split-head h2 { margin-bottom: 0; }
+        .cost-list { border-top: 2px solid var(--green); }
+        .cost-list > div {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            align-items: center;
+            gap: 16px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .cost-list h3 { font-size: 20px; }
+        .cost-list span { text-align: right; font-weight: 600; color: #6d7466; font-size: 14px; }
+        .cost-list .green { color: #3c6541; }
+        .subcta {
+            margin-top: 34px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Education */
+        .education { background: var(--green); color: white; display: grid; grid-template-columns: 1fr 1fr; }
+        .education-copy { padding: 80px 7vw; }
+        .education p, .contact p { color: #dce5d6; }
+        .edu-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 18px 0;
+            border-bottom: 1px solid #ffffff35;
+            gap: 10px;
+            font-size: 14px;
+        }
+        .edu-row span:first-child { font-weight: bold; }
+        .education .btn { margin-top: 28px; }
+        .education-image {
+            background: #e8e9df;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            min-height: 300px;
+        }
+        .edu-check {
+            width: min(100%, 460px);
+            border: 1px solid #bbc5b5;
+            padding: 35px;
+            color: var(--green);
+        }
+        .edu-check h3 { font-size: 25px; margin-bottom: 20px; }
+        .edu-check ul { list-style: none; padding: 0; margin: 0; }
+        .edu-check li { border-top: 1px solid #bbc5b5; padding: 13px 0; font-size: 16px; }
+        .edu-check li::before { content: "✓"; font-weight: 700; margin-right: 12px; color: #6b825e; }
+
+        /* Process Steps */
+        .steps { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin: 0; }
+        .steps li {
+            padding: 28px 20px;
+            background: var(--white);
+            border: 1px solid #e0e3d8;
+            border-radius: 6px;
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .steps li.step-highlight {
+            border-color: #d6b85a;
+            background: #fdfbf3;
+            box-shadow: 0 8px 24px -16px rgba(180, 145, 45, 0.35);
+        }
+        .step-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: #e9efe9;
+            color: var(--green);
+            border: 1px solid #d7e2d7;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .steps li.step-highlight .step-icon {
+            background: #f6ecc9;
+            border-color: #e6d18a;
+            color: #7c6216;
+        }
+        .step-icon svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .steps b { font-size: 13px; color: var(--sage); display: block; margin-bottom: 6px; letter-spacing: .04em; }
+        .steps li.step-highlight b { color: #9a791c; }
+        .steps h3 { font-size: 18px; margin-bottom: 8px; color: var(--ink); }
+        .steps p { font-size: 14px; line-height: 1.6; }
+
+        /* Products & Equipment */
+        .product-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        .filter-btn {
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 1px solid #c5cdc0;
+            background: var(--white);
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+        .filter-btn:hover { background: #e8ede5; }
+        .filter-btn[aria-pressed="true"] {
+            background: var(--green);
+            color: #fff;
+            border-color: var(--green);
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .product-card {
+            background: #fff;
+            border: 1px solid #e0e3d8;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: box-shadow .2s, border-color .2s;
+        }
+        .product-card:hover {
+            border-color: #b7c5b2;
+            box-shadow: 0 10px 24px -16px rgba(40, 71, 54, 0.25);
+        }
+        .product-image {
+            border: 0;
+            background: #fff;
+            padding: 12px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            overflow: hidden;
+        }
+        .product-image img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1;
+            object-fit: contain;
+            display: block;
+            transition: transform .25s;
+        }
+        .product-image:hover img { transform: scale(1.05); }
+        .product-info {
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 7px;
+            border-top: 1px solid #eef0e9;
+        }
+        /* 모든 배지 연녹색/sage 톤으로 통일 */
+        .product-tag {
+            display: inline-block;
+            width: fit-content;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #e5ece2;
+            color: #2f513b;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+        .product-info h3 { font-size: 19px; font-weight: 700; }
+        .product-info p { font-size: 14px; line-height: 1.6; margin-bottom: 10px; flex: 1; }
+        .product-enquire {
+            color: var(--green);
+            border-top: 1px solid #dfe4dc;
+            padding-top: 10px;
+            margin-top: auto;
+            font-weight: 650;
+            font-size: 14px;
+        }
+        .product-enquire:hover { text-decoration: underline; }
+
+        /* Product Dialog */
+        #product-dialog {
+            background: white;
+            color: var(--ink);
+            border: 0;
+            padding: 24px;
+            width: min(530px, calc(100% - 32px));
+            max-height: 90vh;
+            box-shadow: 0 15px 50px #0003;
             border-radius: 4px;
         }
-        /* 로고 및 제품 이미지 fallback */
-        .logo-fallback,
-        .product-img-fallback {
-            display: none;
+        #product-dialog::backdrop { background: #284736b3; }
+        .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 10px; }
+        .dialog-head h3 { font-size: 22px; }
+        .dialog-close {
+            border: 0;
+            background: transparent;
+            color: var(--green);
+            font-size: 30px;
+            padding: 4px 10px;
+            cursor: pointer;
+            line-height: 1;
         }
-        img.broken-img + .logo-fallback {
-            display: inline-flex;
+        #dialog-image { width: 100%; display: block; max-height: 55vh; object-fit: contain; margin-bottom: 14px; }
+        .dialog-enquire { width: 100%; }
+
+        /* Branches */
+        .branch, .faq {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 6%;
+            align-items: center;
         }
-        img.broken-img + .product-img-fallback {
+        .branch .btn { margin-top: 22px; }
+        .branch-box {
+            background: #ffffff;
+            border: 1px solid #dce2d8;
+            border-radius: 6px;
+            padding: 36px 28px;
+        }
+        .branch-box-head {
             display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--line);
+        }
+        .branch-box-head h3 { font-size: 19px; color: var(--green); }
+        .branch-count {
+            font-size: 13px;
+            font-weight: 700;
+            color: #2f513b;
+            background: #e5ece2;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .branch-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .branch-item {
+            background: var(--white);
+            border: 1px solid #d9dcd1;
+            padding: 12px 10px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            border-radius: 3px;
+        }
+        .branch-note {
+            font-size: 13px !important;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        /* FAQ */
+        .faq { align-items: start; }
+        .faq-list { border-top: 0; }
+        details { border-bottom: 1px solid #cdd5c8; }
+        summary {
+            cursor: pointer;
+            list-style: none;
+            padding: 20px 35px 20px 0;
+            font-weight: 650;
+            position: relative;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary:after {
+            content: '+';
+            position: absolute;
+            right: 3px;
+            font-size: 22px;
+            font-weight: 400;
+            top: 15px;
+            color: var(--sage);
+        }
+        details[open] summary:after { content: '−'; }
+        details p { padding: 0 25px 20px 0; }
+
+        /* Contact */
+        .contact { background: var(--deep); color: white; padding: 85px max(7vw, 24px); }
+        .contact-inner {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 7%;
+            align-items: center;
+            max-width: 1350px;
+            margin: auto;
+        }
+        .contact-divider {
+            border: 0;
+            border-top: 1px solid #ffffff2b;
+            margin: 26px 0 22px;
+        }
+        .contact-brand {
+            margin-bottom: 18px;
+        }
+        .contact-brand strong {
+            display: block;
+            font-size: 18px;
+            color: #fff;
+            letter-spacing: -.02em;
+        }
+        .contact-brand span {
+            font-size: 13px;
+            color: #c7d4c0;
+        }
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 18px;
+            color: #dce5d6;
+            font-size: 15px;
+        }
+        .contact-info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .contact-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #b7c8ae;
+            letter-spacing: .02em;
+        }
+        .contact-phone {
+            font-size: 32px;
+            line-height: 1.2;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -.03em;
+        }
+        .contact-links a:hover { text-decoration: underline; }
+        .official-mall-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            padding: 10px 20px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .official-mall-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            text-decoration: none !important;
+            transform: translateY(-1px);
+        }
+        form {
+            background: var(--white);
+            color: var(--ink);
+            padding: 32px;
+            border-radius: 4px;
+            display: grid;
+            gap: 16px;
+        }
+        form h3 { font-size: 25px; margin-bottom: 4px; }
+        label { font-size: 14px; font-weight: 650; display: grid; gap: 6px; }
+        .label-text { display: inline; }
+        em { font-style: normal; color: #d9534f; margin-left: 3px; }
+        label em { display: inline; }
+        input, textarea, select {
+            width: 100%;
+            min-width: 0;
+            border: 1px solid #cdd3c9;
+            border-radius: 3px;
+            background: #fff;
+            padding: 12px;
+            color: var(--ink);
+            font-size: 15px;
+        }
+        textarea { resize: vertical; }
+        input::placeholder, textarea::placeholder { color: #8e938b; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .check {
+            display: flex;
+            align-items: flex-start;
+            font-weight: 400;
+            color: var(--muted);
+            font-size: 13px;
+            gap: 8px;
+        }
+        .check input { width: 17px; height: 17px; accent-color: var(--green); margin-top: 4px; flex-shrink: 0; }
+        .full { width: 100%; }
+        #result {
+            padding: 14px 16px;
+            font-size: 14px;
+            border-radius: 3px;
+            line-height: 1.5;
+        }
+        #result.success { background: #e3ecdc; color: var(--green); border: 1px solid #b9ccb0; }
+        #result.error { background: #fbeaea; color: #8c2626; border: 1px solid #e6b8b8; }
+
+        /* Footer */
+        footer { padding: 30px max(7vw, 24px); background: #f6f5ef; }
+        .foot-inner { display: flex; align-items: center; gap: 32px; justify-content: space-between; }
+        .foot-inner p { font-size: 13px; line-height: 1.8; }
+        .footer-shop { border-bottom: 1px solid var(--green); white-space: nowrap; font-size: 13px; font-weight: 600; }
+        .copyright {
+            border-top: 1px solid var(--line);
+            padding-top: 18px;
+            margin-top: 22px;
+            color: #737b70;
+            font-size: 12px;
+        }
+        .mobile-cta { display: none; }
+
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+        .float-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.2;
+            white-space: nowrap;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(40, 71, 54, 0.16);
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .float-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(40, 71, 54, 0.22);
+        }
+        .float-tel {
+            background: #ffffff;
+            color: #284736;
+            border: 1px solid #d7e2d7;
+        }
+        .float-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #355c47;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .float-consult {
+            background: #355c47;
+            color: #ffffff;
+            border: 1px solid transparent;
+        }
+        .float-consult:hover {
+            background: #284736;
+            color: #ffffff;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .official-brand { gap: 8px; }
+            .official-brand img { width: 125px; }
+            .official-brand small { font-size: 12px; padding-left: 8px; }
+            .header nav { gap: 24px; font-size: 14px; }
+        }
+        @media (max-width: 1050px) {
+            nav { gap: 20px; font-size: 13px; }
+            .navwrap { padding: 14px 3%; gap: 14px; }
+            .hero { min-height: 520px; }
+            .hero-copy { padding-left: 5vw; }
+            .section { padding: 65px 5vw; }
+            .education-copy { padding: 55px 5vw; }
+            .contact { padding: 65px 5vw; }
+            .steps li { padding: 20px 10px; }
+        }
+        @media (max-width: 980px) {
+            .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 767px) {
+            .header .nav-toggle { display: block; }
+            .header nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                padding: 18px 5vw;
+                background: var(--white);
+                box-shadow: 0 12px 20px #1a30261a;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+            }
+            .header nav.open { display: flex; }
+            .header nav a { padding: 11px 0; font-size: 16px; }
+            .header nav .navcta { text-align: center; margin-top: 8px; border-radius: 6px; }
+            .floating-cta {
+                bottom: 16px;
+                right: 16px;
+                gap: 8px;
+            }
+            .float-btn {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+        }
+        @media (max-width: 820px) {
+            html { scroll-padding-top: 70px; }
+            .navwrap { padding: 12px 5vw; }
+            .hero { grid-template-columns: 1fr; min-height: 0; }
+            .hero-copy { padding: 48px 6vw 42px; }
+            .hero h1 { font-size: 48px; }
+            .hero p { font-size: 16px; }
+            .hero-image { min-height: 325px; }
+            .intro-strip { padding: 24px 4vw; }
+            .intro-strip span { font-size: 12px; }
+            .intro-strip strong { font-size: 22px; }
+            .about, .branch, .faq, .split-head, .education, .contact-inner { grid-template-columns: 1fr; gap: 24px; }
+            .official-products { min-height: 0; padding: 8px; }
+            .official-products figure { padding: 8px; }
+            .official-brand img { width: 142px; }
+            .section { padding: 50px 6vw; }
+            .three { grid-template-columns: 1fr; }
+            .cards article { min-height: 0; padding: 24px; }
+            .center { text-align: left; margin-bottom: 25px; }
+            .cost-list > div { grid-template-columns: 1fr auto; gap: 6px; }
+            .cost-list p { grid-column: 1 / -1; grid-row: 2; }
+            .cost-list span { grid-column: 2; grid-row: 1; font-size: 13px; }
+            .cost-list h3 { font-size: 18px; }
+            .subcta { align-items: flex-start; flex-direction: column; }
+            .education-copy { padding: 46px 6vw; }
+            .education-image { min-height: 285px; padding: 24px; }
+            .edu-check { padding: 24px; }
+            .steps { grid-template-columns: 1fr; gap: 12px; }
+            .steps li {
+                padding: 20px 18px 20px 84px;
+                text-align: left;
+                align-items: flex-start;
+            }
+            .step-icon {
+                position: absolute;
+                left: 18px;
+                top: 22px;
+                margin-bottom: 0;
+            }
+            .steps b { margin-bottom: 2px; }
+            .steps h3 { margin-bottom: 4px; }
+            .steps p { font-size: 14px; }
+            /* 모바일 2열 제품 그리드 */
+            .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+            .product-image { padding: 4px; }
+            .product-info { padding: 13px 11px; gap: 6px; }
+            .product-tag { font-size: 11px; padding: 2px 8px; }
+            .product-info h3 { font-size: 16px; }
+            .product-info p { font-size: 13px; margin-bottom: 6px; }
+            .product-filters { gap: 6px; }
+            .filter-btn { padding: 8px 11px; font-size: 13px; }
+            .product-enquire { font-size: 13px; }
+            .branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .brand-links { gap: 16px; }
+            .contact { padding: 50px 6vw; }
+            .contact-links { margin-top: 20px; }
+            .foot-inner { flex-wrap: wrap; gap: 16px; }
+            .foot-inner p { width: 100%; order: 3; }
+            .foot-inner .official-brand { display: block; }
+            .foot-inner .official-brand small { border: 0; padding: 0; margin-top: 4px; display: block; }
+            .mobile-cta {
+                display: none;
+            }
+            footer { padding-bottom: 100px; }
+        }
+        @media (max-width: 400px) {
+            .hero h1 { font-size: 41px; }
+            .actions { gap: 8px; }
+            .btn { padding: 12px 18px; }
+            .form-row { grid-template-columns: 1fr; }
+            form { padding: 23px 18px; }
+            .intro-strip span { font-size: 11px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { scroll-behavior: auto !important; transition: none !important; }
         }
     </style>
 </head>
-<body class="antialiased selection:bg-brand-gold selection:text-brand-greenDark pb-20 md:pb-0">
-
-    <!-- 1. Sticky Top Header -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-beige shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
-            <!-- 메인 가로형 로고 -->
-            <a href="#" class="flex items-center gap-2 shrink-0" aria-label="쑥뜸명가 홈으로 이동">
-                <img src="Untitled-1.png" alt="쑥뜸명가" class="h-9 md:h-11 w-auto object-contain"
-                     onerror="this.classList.add('hidden','broken-img');">
-                <span class="logo-fallback items-center gap-2">
-                    <span class="w-9 h-9 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center font-bold text-sm">명</span>
-                    <span class="font-bold text-lg text-brand-green tracking-tight">쑥뜸명가</span>
+<body>
+    <!-- 1. Header -->
+    <header class="header">
+        <div class="navwrap">
+            <a class="brand" href="#home" aria-label="쑥뜸명가 창업센터 홈">
+                <span class="official-brand">
+                    <img src="assets/logo.png" alt="쑥뜸명가">
+                    <small>창업센터</small>
                 </span>
             </a>
-
-            <!-- 데스크톱 네비게이션 -->
-            <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-brand-charcoal">
-                <a href="#story" class="hover:text-brand-green transition-colors">브랜드 소개</a>
-                <a href="#products" class="hover:text-brand-green transition-colors">쑥뜸기 제품 소개</a>
-                <a href="#advantages" class="hover:text-brand-green transition-colors">창업 경쟁력</a>
-                <a href="#process" class="hover:text-brand-green transition-colors">창업 절차</a>
-                <a href="#faq" class="hover:text-brand-green transition-colors">자주 묻는 질문</a>
+            <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+            <nav id="nav" aria-label="주 메뉴">
+                <a href="#about">브랜드 소개</a>
+                <a href="#products">제품 소개</a>
+                <a href="#cost">창업 안내</a>
+                <a href="#faq">자주 묻는 질문</a>
+                <a class="navcta" href="#contact">창업 상담</a>
             </nav>
-
-            <!-- CTA 버튼 & 모바일 메뉴 토글 -->
-            <div class="flex items-center gap-3">
-                <a href="#consult" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-brand-gold text-brand-greenDark text-sm font-bold hover:bg-brand-goldHover transition-all shadow-md hover:shadow-lg ring-1 ring-brand-gold/60">
-                    무료 상담 신청
-                </a>
-                <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-brand-green hover:bg-brand-beige transition-colors" aria-label="메뉴 열기">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- 모바일 드롭다운 메뉴 -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-brand-beige px-4 py-4 space-y-2 shadow-lg">
-            <div class="pb-3 mb-2 border-b border-brand-beige flex items-center justify-between">
-                <img src="Untitled-1.png" alt="쑥뜸명가" class="h-8 w-auto object-contain"
-                     onerror="this.classList.add('hidden','broken-img');">
-                <span class="logo-fallback font-bold text-brand-green">쑥뜸명가</span>
-                <span class="text-xs font-medium text-brand-muted">창업 안내</span>
-            </div>
-            <a href="#story" class="block px-3 py-2.5 rounded-lg text-brand-charcoal hover:bg-brand-cream font-medium mobile-nav-link">브랜드 소개</a>
-            <a href="#products" class="block px-3 py-2.5 rounded-lg text-brand-charcoal hover:bg-brand-cream font-medium mobile-nav-link">쑥뜸기 제품 소개</a>
-            <a href="#advantages" class="block px-3 py-2.5 rounded-lg text-brand-charcoal hover:bg-brand-cream font-medium mobile-nav-link">창업 경쟁력</a>
-            <a href="#process" class="block px-3 py-2.5 rounded-lg text-brand-charcoal hover:bg-brand-cream font-medium mobile-nav-link">창업 절차</a>
-            <a href="#faq" class="block px-3 py-2.5 rounded-lg text-brand-charcoal hover:bg-brand-cream font-medium mobile-nav-link">자주 묻는 질문</a>
-            <a href="#consult" class="block mt-2 px-4 py-3 rounded-xl bg-brand-gold text-brand-greenDark text-center font-bold mobile-nav-link">무료 상담 신청</a>
         </div>
     </header>
 
-    <!-- 2. Hero Section -->
-    <section class="relative bg-brand-green text-white overflow-hidden">
-        <!-- 배경 패턴 및 광채 -->
-        <div class="absolute inset-0 opacity-10 pointer-events-none">
-            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <pattern id="dot-pattern" width="42" height="42" patternUnits="userSpaceOnUse">
-                        <circle cx="21" cy="21" r="1.4" fill="#F0D060"/>
-                    </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#dot-pattern)"/>
-            </svg>
-        </div>
-        <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-brand-gold/20 blur-3xl pointer-events-none"></div>
-        <div class="absolute -left-24 bottom-0 w-80 h-80 rounded-full bg-brand-gold/10 blur-3xl pointer-events-none"></div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28">
-            <div class="max-w-4xl mx-auto text-center">
-                <!-- 심볼 아이콘 배지 -->
-                <div class="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-white p-2 shadow-xl ring-2 ring-brand-gold/60 mb-6">
-                    <img src="명가아이콘160.png" alt="쑥뜸명가 심볼" class="w-full h-full object-contain"
-                         onerror="this.classList.add('hidden','broken-img');">
-                    <span class="logo-fallback font-bold text-2xl text-brand-green">名</span>
-                </div>
-
-                <!-- 상단 배지 -->
-                <div class="block mb-5">
-                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-brand-gold/50 text-brand-goldSoft text-xs sm:text-sm font-semibold">
-                        <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
-                        옛 조상들의 지혜로운 비법 쑥뜸 · 좌훈
-                    </span>
-                </div>
-
-                <!-- 메인 헤드라인 -->
-                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold leading-tight tracking-tight mb-6">
-                    <span class="text-brand-gold">쑥뜸명가</span><br>
-                    창업 안내
-                </h1>
-
-                <!-- 서브 타이틀 -->
-                <p class="text-base sm:text-lg text-white/90 leading-relaxed font-normal mb-9 max-w-2xl mx-auto">
-                    <strong class="text-brand-goldSoft font-bold">부담 없이 시작하는 1인 소자본 웰니스 창업</strong><br>
-                    연기·화상 부담을 줄인 전용 쑥뜸기·좌훈기로 누구나 안정적인 건강 관리 매장을 시작할 수 있습니다.
-                </p>
-
-                <!-- CTA 버튼 그룹 -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-12">
-                    <a href="#consult" class="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-gold hover:bg-brand-goldHover text-brand-greenDark font-bold text-base shadow-lg hover:shadow-xl transition-all ring-2 ring-brand-goldSoft/60">
-                        창업 상담 신청하기
-                    </a>
-                    <a href="#products" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 border border-brand-gold/70 text-white font-semibold text-base transition-all">
-                        제품 라인업 보기
-                    </a>
-                </div>
-
-                <!-- 동의보감 인용구 배너 -->
-                <div class="max-w-2xl mx-auto bg-brand-greenDark/70 backdrop-blur-sm border border-brand-gold/40 rounded-2xl px-6 py-5 shadow-lg">
-                    <div class="text-brand-gold text-sm sm:text-base font-bold tracking-wide mb-1.5">
-                        一灸二鍼三藥 <span class="text-brand-goldSoft font-medium">(일구이침삼약)</span>
-                    </div>
-                    <p class="text-white/95 text-sm sm:text-base font-medium leading-relaxed">
-                        “침과 약으로 효과가 없을 때는 반드시 뜸을 떠서 치료해라”
-                        <span class="text-brand-goldSoft/90 text-xs sm:text-sm ml-1">[동의보감]</span>
-                    </p>
+    <main id="home">
+        <!-- 2. Hero -->
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow">쑥뜸명가 창업센터</div>
+                <h1>나의 공간에서<br>새로운 시작을.</h1>
+                <p>쑥뜸방 창업을 고민하고 계신가요?<br>브랜드 사용부터 제품과 장비, 교육까지<br>나에게 맞는 창업을 준비해 보세요.</p>
+                <div class="actions">
+                    <a class="btn primary" href="#contact">창업 상담 신청</a>
+                    <a class="btn ghost" href="#advantages">창업 안내 보기</a>
                 </div>
             </div>
-        </div>
-    </section>
+            <div class="hero-image" role="img" aria-label="자연 채광과 목재 가구가 어우러진 웰니스 공간 콘셉트">
+                <span class="photo-note">공간 연출 예시</span>
+            </div>
+        </section>
 
-    <!-- 3. Brand Story Section (인사말) -->
-    <section id="story" class="py-20 md:py-28 bg-brand-cream">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center fade-up">
-                <div class="lg:col-span-5">
-                    <span class="inline-block px-3 py-1 rounded-full bg-brand-goldSoft text-brand-greenDark font-bold text-xs tracking-wider mb-3">
-                        인사말 · BRAND STORY
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-green leading-snug mb-5">
-                        건강백세를 추구하는<br>
-                        <span class="text-brand-greenLight">쑥뜸명가</span>입니다
-                    </h2>
-                    <p class="text-brand-muted text-sm sm:text-base leading-relaxed mb-6">
-                        조상들로부터 전해 내려온 전통 쑥뜸법은 뛰어난 자연요법이지만, 실내에 남는 연기와 화상 위험 때문에 대중화에 한계가 있었습니다.
-                    </p>
-                    <div class="bg-white rounded-2xl p-5 border border-brand-beige shadow-sm">
-                        <div class="text-xs font-bold text-brand-greenLight uppercase tracking-wider mb-1">자체 연구 · 개발</div>
-                        <div class="text-base font-bold text-brand-green">쑥뜸명가 자체 연구·개발 노하우</div>
-                        <p class="text-xs sm:text-sm text-brand-muted mt-1.5 leading-relaxed">
-                            연기·화상 부담을 최소화한 쑥뜸기와 좌훈기 제품화에 성공하여 남녀노소 누구나 쾌적하게 누릴 수 있는 현대적 웰니스 케어를 구현했습니다.
-                        </p>
-                    </div>
+        <!-- 4. About Brand -->
+        <section id="about" class="section about">
+            <div class="about-image official-products">
+                <figure>
+                    <img src="assets/product-1.jpg" alt="구행쑥뜸기">
+                    <figcaption>구행쑥뜸기</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/product-2.jpg" alt="오행쑥뜸기">
+                    <figcaption>오행쑥뜸기</figcaption>
+                </figure>
+            </div>
+            <div>
+                <span class="eyebrow dark">ABOUT BRAND</span>
+                <h2>전통 쑥뜸의 지혜를,<br>현대적인 편안함으로</h2>
+                <p>쑥뜸명가는 복잡한 현대 생활 속에서 지친 몸과 마음을 전통 자연요법인 ‘쑥뜸’으로 돌볼 수 있도록 연구·개발해 온 브랜드입니다.</p>
+                <p>기존 직접뜸이 가진 연기·냄새·화상 위험의 불편함을 최소화하고, 남녀노소 누구나 안심하고 이용할 수 있는 전용 기기 개발을 통해 쑥뜸의 대중화에 앞장서고 있습니다.</p>
+                <p>소규모 1인 창업부터 기존 관리실의 샵인샵 도입까지, 불필요한 거품을 뺀 합리적인 창업 파트너가 되겠습니다.</p>
+                <div class="brand-quote">
+                    <strong>성실과 믿음으로 함께 걷는 창업</strong>
+                    <p>“건강백세를 추구하는 기업정신으로 연구개발과 품질 혁신을 이어가며, 예비 창업자님의 성공적인 웰니스 창업을 돕겠습니다.”</p>
                 </div>
-
-                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div class="bg-white rounded-3xl p-6 border border-brand-beige shadow-sm hover:border-brand-gold transition-all">
-                        <div class="w-11 h-11 rounded-xl bg-brand-goldSoft text-brand-greenDark font-extrabold flex items-center justify-center mb-4">01</div>
-                        <h3 class="font-bold text-lg text-brand-green mb-2">전통의 지혜, 현대의 기술</h3>
-                        <p class="text-sm text-brand-muted leading-relaxed">
-                            서양의학의 한계를 보완하는 자연요법·대체요법 수요가 전 세계적으로 커지는 가운데, 전통 쑥뜸의 깊은 온기를 과학적으로 재해석했습니다.
-                        </p>
-                    </div>
-                    <div class="bg-white rounded-3xl p-6 border border-brand-beige shadow-sm hover:border-brand-gold transition-all">
-                        <div class="w-11 h-11 rounded-xl bg-brand-goldSoft text-brand-greenDark font-extrabold flex items-center justify-center mb-4">02</div>
-                        <h3 class="font-bold text-lg text-brand-green mb-2">연기·화상 걱정 없는 쾌적함</h3>
-                        <p class="text-sm text-brand-muted leading-relaxed">
-                            기존 쑥뜸 시 발생하던 매캐한 연기와 화상 위험을 줄여 일반 상가, 오피스텔, 소규모 1인 샵에서도 쾌적한 실내 운영이 가능합니다.
-                        </p>
-                    </div>
-                    <div class="sm:col-span-2 bg-brand-green text-white rounded-3xl p-6 sm:p-7 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                        <div>
-                            <div class="text-brand-gold font-bold text-sm mb-1">성실과 믿음으로 함께 걷는 창업</div>
-                            <p class="text-white/90 text-sm sm:text-base font-medium leading-relaxed">
-                                “건강백세를 추구하는 기업정신으로 연구개발과 품질 혁신을 이어가며, 예비 창업자님의 성공적인 웰니스 창업을 돕겠습니다.”
-                            </p>
-                        </div>
-                        <span class="shrink-0 px-4 py-2 rounded-full bg-white/10 border border-brand-gold/50 text-brand-goldSoft text-xs font-semibold">
-                            쑥뜸명가 임직원 일동
-                        </span>
-                    </div>
+                <div class="brand-links">
+                    <a class="textlink" href="#products">제품·장비 살펴보기</a>
+                    <a class="textlink" href="https://moxakorea.kr/" target="_blank" rel="noopener">공식 쇼핑몰</a>
+                    <a class="textlink" href="#video">브랜드 소개 영상</a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 3.5 Video Showcase Section -->
-    <section id="video" class="py-20 md:py-28 bg-brand-beige/60">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10 fade-up">
-                <span class="inline-block px-3 py-1 rounded-full bg-brand-goldSoft text-brand-greenDark font-bold text-xs tracking-wider mb-3">
-                    VIDEO
-                </span>
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-green mb-4">
-                    영상으로 만나는 쑥뜸명가
-                </h2>
-                <p class="text-brand-muted text-sm sm:text-base">
-                    쑥뜸명가의 차별화된 기술력과 생생한 온열 케어 현장을 영상으로 직접 확인해 보세요.
-                </p>
+        <!-- 5. Brand Video (창업 경쟁력 바로 위) -->
+        <section id="video" class="section cream-bg">
+            <div class="center">
+                <span class="eyebrow dark">BRAND VIDEO</span>
+                <h2>영상으로 만나는 쑥뜸명가</h2>
+                <p>쑥뜸명가의 차별화된 기술력과 생생한 온열 케어 현장을 영상으로 직접 확인해 보세요.</p>
             </div>
-
-            <div class="fade-up">
-                <div id="youtube-player-wrap" class="relative w-full aspect-video rounded-3xl overflow-hidden shadow-xl border-2 border-white bg-black">
-                    <!-- 미리보기 및 로컬(file://) 환경용 썸네일 플레이어 (실제 도메인에서는 유튜브 iframe으로 자동 전환) -->
-                    <a href="https://youtu.be/iZp1nws5zKg?si=2VMLaK8FQmahUWaf" target="_blank" rel="noopener noreferrer"
-                       class="group relative block w-full h-full">
-                        <img src="https://i.ytimg.com/vi/iZp1nws5zKg/maxresdefault.jpg"
-                             alt="쑥뜸명가 소개 영상 썸네일"
-                             class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
-                             onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/iZp1nws5zKg/hqdefault.jpg';">
-                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors flex flex-col items-center justify-center gap-3">
-                            <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-red-600 group-hover:bg-red-500 text-white flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all">
-                                <svg class="w-8 h-8 sm:w-9 sm:h-9 ml-1" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M8 5v14l11-7z"/>
-                                </svg>
+            <div class="video-wrap">
+                <div id="youtube-player-wrap" class="video-container">
+                    <!-- 로컬/미리보기 환경 fallback (실제 도메인에서는 JS가 iframe으로 자동 교체) -->
+                    <a class="video-fallback" href="https://youtu.be/iZp1nws5zKg" target="_blank" rel="noopener noreferrer">
+                        <img src="https://img.youtube.com/vi/iZp1nws5zKg/hqdefault.jpg" alt="쑥뜸명가 소개 영상 썸네일">
+                        <div class="video-overlay">
+                            <span class="play-btn" aria-hidden="true">
+                                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                             </span>
-                            <span class="px-4 py-1.5 rounded-full bg-black/65 text-white text-xs sm:text-sm font-semibold backdrop-blur-sm">
-                                유튜브에서 영상 재생하기
-                            </span>
+                            <span class="play-label">유튜브에서 영상 재생하기</span>
                         </div>
                     </a>
                 </div>
-                <div class="mt-4 text-center">
-                    <a href="https://youtu.be/iZp1nws5zKg?si=2VMLaK8FQmahUWaf" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-brand-green hover:text-brand-greenLight transition-colors">
-                        <span>유튜브에서 큰 화면으로 보기</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                <p class="video-caption">
+                    <a class="textlink" style="margin-top: 8px; display: inline-flex; align-items: center; gap: 6px;" href="https://youtu.be/iZp1nws5zKg" target="_blank" rel="noopener">
+                        유튜브에서 큰 화면으로 보기
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
                         </svg>
                     </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. 5 Startup Advantages Grid -->
-    <section id="advantages" class="py-20 md:py-28 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14 fade-up">
-                <span class="inline-block px-3 py-1 rounded-full bg-brand-goldSoft text-brand-greenDark font-bold text-xs tracking-wider mb-3">
-                    COMPETITIVENESS
-                </span>
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-green mb-4">
-                    쑥뜸명가 창업 경쟁력 5
-                </h2>
-                <p class="text-brand-muted text-sm sm:text-base">
-                    부담을 덜고, 오래 가는 건강한 매장을 위한 5가지 핵심 강점입니다.
                 </p>
             </div>
+        </section>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5 fade-up">
-                <div class="bg-brand-cream rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">1</div>
-                    <h3 class="font-bold text-base text-brand-green mb-2.5">무연·저위험<br>기술력</h3>
-                    <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-                        오랜 자체 연구개발과 현장 노하우로 연기·화상 부담을 줄여 쾌적한 실내 환경에서 안심하고 운영할 수 있습니다.
-                    </p>
-                </div>
-                <div class="bg-brand-cream rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">2</div>
-                    <h3 class="font-bold text-base text-brand-green mb-2.5">초보자도 쉬운<br>1인 운영</h3>
-                    <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-                        복잡한 인력 관리 없이 예약제 1인 샵 또는 기존 뷰티·피부샵 내 샵인샵으로 소자본 창업이 가능합니다.
-                    </p>
-                </div>
-                <div class="bg-brand-cream rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">3</div>
-                    <h3 class="font-bold text-base text-brand-green mb-2.5">검증된 전국<br>창업 노하우</h3>
-                    <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-                        오랜 현장 운영 경험을 바탕으로 기기 세팅, 고객 응대, 예약 운영의 실전 노하우를 전수합니다.
-                    </p>
-                </div>
-                <div class="bg-brand-cream rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">4</div>
-                    <h3 class="font-bold text-base text-brand-green mb-2.5">마진을 높이는<br>소모품 공급 구조</h3>
-                    <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-                        본사 직접 유통으로 쑥봉 등 필수 소모품을 안정적이고 합리적인 조건으로 지속 공급합니다.
-                    </p>
-                </div>
-                <div class="bg-brand-cream rounded-3xl p-6 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-greenDark font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">5</div>
-                    <h3 class="font-bold text-base text-brand-green mb-2.5">전신 케어<br>풀 라인업</h3>
-                    <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-                        복부·등·하체·손·발·전신 쑥뜸침대까지 10종 전용 기기로 다양한 고객 맞춤 코스를 구성합니다.
-                    </p>
-                </div>
+        <!-- 6. Advantages -->
+        <section id="advantages" class="section tinted">
+            <div class="center">
+                <span class="eyebrow dark">START YOUR OWN</span>
+                <h2>내 방식대로 준비하는 창업</h2>
+                <p>브랜드 사용, 교육, 제품 구매는 각각의 조건에 따라 선택할 수 있습니다.</p>
             </div>
-        </div>
-    </section>
-
-    <!-- 5. Interactive Filterable Product Showcase -->
-    <section id="products" class="py-20 md:py-28 bg-brand-cream">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10 fade-up">
-                <span class="inline-block px-3 py-1 rounded-full bg-brand-goldSoft text-brand-greenDark font-bold text-xs tracking-wider mb-3">
-                    PRODUCT LINEUP
-                </span>
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-green mb-4">
-                    쑥뜸기 제품 소개
-                </h2>
-                <p class="text-brand-muted text-sm sm:text-base">
-                    가정용부터 전문 웰니스 센터용까지, 부위별로 특화된 10종 핵심 기기 라인업을 확인하세요.
-                </p>
+            <div class="cards three">
+                <article>
+                    <div class="lineicon" aria-hidden="true">
+                        <!-- 1번 카드: 방패 + 체크 (신뢰·안심·약정) -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3>무상 브랜드 사용</h3>
+                    <p>별도 가맹비·로열티 없이, 약정 범위 내에서 ‘쑥뜸명가’ 명칭을 사용하여 운영하실 수 있습니다.</p>
+                </article>
+                <article>
+                    <div class="lineicon" aria-hidden="true">
+                        <!-- 2번 카드: 펼쳐진 책 (교육·안내) -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                    </div>
+                    <h3>선택형 실무교육</h3>
+                    <p>기본 안내는 무료이며, 희망하는 분은 별도의 유료 실무교육을 선택할 수 있습니다.</p>
+                </article>
+                <article>
+                    <div class="lineicon" aria-hidden="true">
+                        <!-- 3번 카드: 쇼핑백 (제품·자율 구매) -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                    </div>
+                    <h3>자율적인 제품 구매</h3>
+                    <p>필요한 제품과 장비를 제품별 견적을 확인한 후 자유롭게 구매할 수 있습니다.</p>
+                </article>
             </div>
+        </section>
 
-            <!-- 카테고리 필터 탭 -->
-            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 fade-up" id="product-tabs">
-                <button type="button" data-filter="all" class="tab-btn active px-5 sm:px-6 py-2.5 rounded-full text-sm font-bold bg-brand-gold text-brand-greenDark shadow-sm ring-1 ring-brand-gold/60 transition-all">
-                    전체 (10)
-                </button>
-                <button type="button" data-filter="moxa" class="tab-btn px-5 sm:px-6 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-charcoal border border-brand-beige hover:border-brand-gold transition-all">
-                    주요 쑥뜸기 (5)
-                </button>
-                <button type="button" data-filter="sitz" class="tab-btn px-5 sm:px-6 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-charcoal border border-brand-beige hover:border-brand-gold transition-all">
-                    좌훈기 (1)
-                </button>
-                <button type="button" data-filter="special" class="tab-btn px-5 sm:px-6 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-charcoal border border-brand-beige hover:border-brand-gold transition-all">
-                    특화·베드 (4)
-                </button>
+        <!-- 7. Products & Equipment (창업 경쟁력 바로 아래로 이동) -->
+        <section id="products" class="section tinted">
+            <div class="split-head">
+                <div>
+                    <span class="eyebrow dark">PRODUCTS &amp; EQUIPMENT</span>
+                    <h2>제품 소개</h2>
+                </div>
+                <p>실제 제품 10종을 살펴보세요. 제품별 사양과 가격은 상담을 통해 확인하고 필요한 항목을 선택하실 수 있습니다.</p>
             </div>
-
-            <!-- 10종 제품 그리드 -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 fade-up" id="product-grid">
-                <!-- 1. 구행쑥뜸기(9구) -->
-                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="moxa">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">9구</span>
-                        <span class="text-xs font-semibold text-brand-greenLight">주요 쑥뜸기</span>
+            <div class="product-filters" role="group" aria-label="제품 종류 선택">
+                <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">전체 (10)</button>
+                <button type="button" class="filter-btn" data-filter="main" aria-pressed="false">주요 쑥뜸기 (5)</button>
+                <button type="button" class="filter-btn" data-filter="seat" aria-pressed="false">좌훈기 (1)</button>
+                <button type="button" class="filter-btn" data-filter="special" aria-pressed="false">특화·베드 (4)</button>
+            </div>
+            <div id="product-grid" class="product-grid">
+                <!-- 1. 구행쑥뜸기 -->
+                <article class="product-card" data-category="main">
+                    <button type="button" class="product-image" data-product="1" aria-label="구행쑥뜸기 사진 크게 보기">
+                        <img src="assets/product-1.jpg" alt="구행쑥뜸기" loading="lazy">
+                    </button>
+                    <div class="product-info">
+                        <span class="product-tag">9구 · 배 · 등</span>
+                        <h3>구행쑥뜸기</h3>
+                        <p>넓은 면적의 배·등 부위에 깊고 고른 온기를 전달하는 프리미엄 다구 쑥뜸기입니다.</p>
                     </div>
-                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
-                        <img src="구행쑥뜸기.jpg" alt="구행쑥뜸기" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
-                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
-                            <span class="text-2xl">🔥</span><span>구행쑥뜸기.jpg</span>
-                        </div>
+                </article>
+                <!-- 2. 오행쑥뜸기 -->
+                <article class="product-card" data-category="main">
+                    <button type="button" class="product-image" data-product="2" aria-label="오행쑥뜸기 사진 크게 보기">
+                        <img src="assets/product-2.jpg" alt="오행쑥뜸기" loading="lazy">
+                    </button>
+                    <div class="product-info">
+                        <span class="product-tag">5구 · 복부전용</span>
+                        <h3>오행쑥뜸기</h3>
+                        <p>복부 집중 관리에 최적화된 베스트셀러 기기로, 창업 매장 케어와 홈케어 모두 인기가 높습니다.</p>
                     </div>
-                    <h3 class="font-bold text-lg text-brand-green mb-1">구행쑥뜸기</h3>
-                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">배 · 등부</div>
-                    <p class="text-xs text-brand-muted leading-relaxed">넓은 면적의 배·등 부위에 깊고 고른 온기를 전달하는 프리미엄 다구 쑥뜸기입니다.</p>
-                </div>
-
-                <!-- 2. 오행쑥뜸기(5구) -->
-                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="moxa">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">5구</span>
-                        <span class="text-xs font-semibold text-brand-greenLight">주요 쑥뜸기</span>
+                </article>
+                <!-- 3. 폐·유방쑥뜸기 -->
+                <article class="product-card" data-category="main">
+                    <button type="button" class="product-image" data-product="3" aria-label="폐·유방쑥뜸기 사진 크게 보기">
+                        <img src="assets/product-3.jpg" alt="폐·유방쑥뜸기" loading="lazy">
+                    </button>
+                    <div class="product-info">
+                        <span class="product-tag">1구 · 가슴 · 폐</span>
+                        <h3>폐·유방쑥뜸기</h3>
+                        <p>가슴과 폐 부위에 세심하게 온열 케어를 진행할 수 있도록 설계된 전용 1구 기기입니다.</p>
                     </div>
-                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
-                        <img src="오행쑥뜸기.jpg" alt="오행쑥뜸기" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
-                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
-                            <span class="text-2xl">🔥</span><span>오행쑥뜸기.jpg</span>
-                        </div>
+                </article>
+                <!-- 4. 음양쑥뜸기 -->
+                <article class="product-card" data-category="main">
+                    <button type="button" class="product-image" data-product="4" aria-label="음양쑥뜸기 사진 크게 보기">
+                        <img src="assets/product-4.jpg" alt="음양쑥뜸기" loading="lazy">
+                    </button>
+                    <div class="product-info">
+                        <span class="product-tag">2구 · 무릎 · 머리부위 등(전신)</span>
+                        <h3>음양쑥뜸기</h3>
+                        <p>무릎, 머리부위 등 다양한 전신 부위에 유연하게 활용 가능한 다목적 2구 쑥뜸기입니다.</p>
                     </div>
-                    <h3 class="font-bold text-lg text-brand-green mb-1">오행쑥뜸기</h3>
-                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">복부전용</div>
-                    <p class="text-xs text-brand-muted leading-relaxed">복부 집중 관리에 최적화된 베스트셀러 기기로, 창업 매장 케어와 홈케어 모두 인기가 높습니다.</p>
-                </div>
-
-                <!-- 3. 폐·유방쑥뜸기(1구) -->
-                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="moxa">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">1구</span>
-                        <span class="text-xs font-semibold text-brand-greenLight">주요 쑥뜸기</span>
+                </article>
+                <!-- 5. 만능쑥뜸기 -->
+                <article class="product-card" data-category="main">
+                    <button type="button" class="product-image" data-product="5" aria-label="만능쑥뜸기 사진 크게 보기">
+                        <img src="assets/product-5.jpg" alt="만능쑥뜸기" loading="lazy">
+                    </button>
+                    <div class="product-info">
+                        <span class="product-tag">1구 · 전신</span>
+                        <h3>만능쑥뜸기</h3>
+                        <p>다양한 국소 부위에 간편하게 맞춰 사용할 수 있는 실용적인 부위별 쑥뜸기입니다.</p>
                     </div>
-                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
-                        <img src="폐유방.jpg" alt="폐·유방쑥뜸기" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
-                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
-                            <span class="text-2xl">🔥</span><span>폐유방.jpg</span>
-                        </div>
+                </article>
+                <!-- 6. 오행좌훈기 -->
+                <article class="product-card" data-category="seat">
+                    <button type="button" class="product-image" data-product="6" aria-label="오행좌훈기 사진 크게 보기">
+                        <img src="assets/product-6.jpg" alt="오행좌훈기" loading="lazy">
+                    </button>
+                    <div class="product-info">
+                        <span class="product-tag">좌훈</span>
+                        <h3>오행좌훈기</h3>
+                        <p>하복부 깊은 곳까지 따뜻한 온기를 전달해 여성 및 중장년 고객의 재방문을 이끕니다.</p>
                     </div>
-                    <h3 class="font-bold text-lg text-brand-green mb-1">폐·유방쑥뜸기</h3>
-                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">가슴 · 폐</div>
-                    <p class="text-xs text-brand-muted leading-relaxed">가슴과 폐 부위에 세심하게 온열 케어를 진행할 수 있도록 설계된 전용 1구 기기입니다.</p>
-                </div>
-
-                <!-- 4. 음양쑥뜸기(2구) -->
-                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="moxa">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">2구</span>
-                        <span class="text-xs font-semibold text-brand-greenLight">주요 쑥뜸기</span>
-                    </div>
-                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
-                        <img src="음양.jpg" alt="음양쑥뜸기" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
-                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
-                            <span class="text-2xl">🔥</span><span>음양.jpg</span>
-                        </div>
-                    </div>
-                    <h3 class="font-bold text-lg text-brand-green mb-1">음양쑥뜸기</h3>
-                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">무릎 · 머리부위 등(전신)</div>
-                    <p class="text-xs text-brand-muted leading-relaxed">무릎, 머리부위 등 다양한 전신 부위에 유연하게 활용 가능한 다목적 2구 쑥뜸기입니다.</p>
-                </div>
-
-                <!-- 5. 만능뜸기 -->
-                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="moxa">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">멀티형</span>
-                        <span class="text-xs font-semibold text-brand-greenLight">주요 쑥뜸기</span>
-                    </div>
-                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
-                        <img src="만능.jpg" alt="만능뜸기" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
-                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
-                            <span class="text-2xl">✨</span><span>만능.jpg</span>
-                        </div>
-                    </div>
-                    <h3 class="font-bold text-lg text-brand-green mb-1">만능뜸기</h3>
-                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">부위별</div>
-                    <p class="text-xs text-brand-muted leading-relaxed">다양한 국소 부위에 간편하게 맞춰 사용할 수 있는 실용적인 부위별 쑥뜸기입니다.</p>
-                </div>
-
-                <!-- 6. 오행좌훈기(도자기) -->
-                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="sitz">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">좌훈</span>
-                        <span class="text-xs font-semibold text-brand-greenLight">좌훈기</span>
-                    </div>
-                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
-                        <img src="좌훈기_도자기.jpg" alt="오행좌훈기(도자기)" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
-                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
-                            <span class="text-2xl">♨️</span><span>좌훈기_도자기.jpg</span>
-                        </div>
-                    </div>
-                    <h3 class="font-bold text-lg text-brand-green mb-1">오행좌훈기</h3>
-                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">하복부(자궁·전립선·항문)</div>
-                    <p class="text-xs text-brand-muted leading-relaxed">하복부 깊은 곳까지 따뜻한 온기를 전달해 여성 및 중장년 고객의 재방문을 이끕니다.</p>
-                </div>
-
+                </article>
                 <!-- 7. 발뜸기 -->
-                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="special">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">발 전용</span>
-                        <span class="text-xs font-semibold text-brand-greenLight">특화·베드</span>
+                <article class="product-card" data-category="special">
+                    <button type="button" class="product-image" data-product="7" aria-label="발뜸기 사진 크게 보기">
+                        <img src="assets/product-7.jpg" alt="발뜸기" loading="lazy">
+                    </button>
+                    <div class="product-info">
+                        <span class="product-tag">발 전용</span>
+                        <h3>발뜸기</h3>
+                        <p>손발이 차고 저린 고객을 위한 발 전용 온열 기기로, 복합 코스 구성에 효과적입니다.</p>
                     </div>
-                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
-                        <img src="발뜸기.jpg" alt="발뜸기" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
-                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
-                            <span class="text-2xl">🦶</span><span>발뜸기.jpg</span>
-                        </div>
-                    </div>
-                    <h3 class="font-bold text-lg text-brand-green mb-1">발뜸기</h3>
-                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">발전용</div>
-                    <p class="text-xs text-brand-muted leading-relaxed">손발이 차고 저린 고객을 위한 발 전용 온열 기기로, 복합 코스 구성에 효과적입니다.</p>
-                </div>
-
+                </article>
                 <!-- 8. 손뜸기 -->
-                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="special">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">손 전용</span>
-                        <span class="text-xs font-semibold text-brand-greenLight">특화·베드</span>
+                <article class="product-card" data-category="special">
+                    <button type="button" class="product-image" data-product="8" aria-label="손뜸기 사진 크게 보기">
+                        <img src="assets/product-8.jpg" alt="손뜸기" loading="lazy">
+                    </button>
+                    <div class="product-info">
+                        <span class="product-tag">손 전용</span>
+                        <h3>손뜸기</h3>
+                        <p>손이 차갑거나 시린 고객을 위한 손 전용 온열 기기로, 발뜸기와 함께 구성하기 좋습니다.</p>
                     </div>
-                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
-                        <img src="손뜸기.jpg" alt="손뜸기" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
-                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
-                            <span class="text-2xl">🤲</span><span>손뜸기.jpg</span>
-                        </div>
-                    </div>
-                    <h3 class="font-bold text-lg text-brand-green mb-1">손뜸기</h3>
-                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">손전용</div>
-                    <p class="text-xs text-brand-muted leading-relaxed">손이 차갑거나 시린 고객을 위한 손 전용 온열 기기로, 발뜸기와 함께 구성하기 좋습니다.</p>
-                </div>
-
+                </article>
                 <!-- 9. 전신베드(쑥뜸침대) -->
-                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="special">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">전신형</span>
-                        <span class="text-xs font-semibold text-brand-greenLight">특화·베드</span>
-                    </div>
-                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
-                        <img src="전신베드.jpg" alt="전신베드(쑥뜸침대)" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
-                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
-                            <span class="text-2xl">🛏️</span><span>전신베드.jpg</span>
-                        </div>
-                    </div>
-                    <h3 class="font-bold text-lg text-brand-green mb-1">전신베드(쑥뜸침대)</h3>
-                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">허리 · 어깨 · 전신</div>
-                    <p class="text-xs text-brand-muted leading-relaxed">누워서 편안하게 허리·어깨 및 전신 온열 케어를 받는 프리미엄 베드형 핵심 설비입니다.</p>
-                </div>
-
-                <!-- 10. 겸용베드 -->
-                <div class="product-card bg-white rounded-3xl p-5 border border-brand-beige hover:border-brand-gold hover:shadow-md transition-all flex flex-col" data-category="special">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="px-2.5 py-1 rounded-full bg-brand-green/15 text-brand-green text-[11px] font-bold">겸용형</span>
-                        <span class="text-xs font-semibold text-brand-greenLight">특화·베드</span>
-                    </div>
-                    <div class="w-full aspect-square rounded-2xl bg-white border border-brand-beige/60 overflow-hidden mb-4 flex items-center justify-center p-2">
-                        <img src="겸용베드.jpg" alt="겸용베드" class="w-full h-full object-contain" onerror="this.classList.add('hidden','broken-img');">
-                        <div class="product-img-fallback flex-col items-center justify-center text-brand-green/60 text-xs font-semibold gap-1">
-                            <span class="text-2xl">🛏️</span><span>겸용베드.jpg</span>
-                        </div>
-                    </div>
-                    <h3 class="font-bold text-lg text-brand-green mb-1">겸용베드</h3>
-                    <div class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-brand-goldSoft text-brand-greenDark text-xs font-bold mb-2.5">다목적 · 베드</div>
-                    <p class="text-xs text-brand-muted leading-relaxed">일반 관리와 쑥뜸 온열 케어를 겸용으로 활용할 수 있는 실용적인 베드형 설비입니다.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. 5-Step Startup Process -->
-    <section id="process" class="py-20 md:py-28 bg-brand-beige/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14 fade-up">
-                <span class="inline-block px-3 py-1 rounded-full bg-brand-goldSoft text-brand-greenDark font-bold text-xs tracking-wider mb-3">
-                    PROCESS
-                </span>
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-green mb-4">
-                    체계적인 5단계 창업 절차
-                </h2>
-                <p class="text-brand-muted text-sm sm:text-base">
-                    첫 상담부터 오픈 후 지속적인 물류·운영 관리까지 본사가 함께합니다.
-                </p>
-            </div>
-
-            <div class="relative fade-up">
-                <div class="hidden lg:block absolute top-11 left-[10%] right-[10%] h-1 bg-brand-gold/70 rounded-full"></div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-                    <div class="relative bg-white rounded-2xl p-6 text-center shadow-sm border border-brand-beige hover:border-brand-gold transition-all">
-                        <div class="w-12 h-12 rounded-full bg-brand-green text-brand-goldSoft font-extrabold text-base flex items-center justify-center mx-auto mb-4 relative z-10 ring-4 ring-brand-gold/40">01</div>
-                        <h3 class="font-bold text-base text-brand-green mb-2">창업 상담 및 분석</h3>
-                        <p class="text-xs text-brand-muted leading-relaxed">예산, 희망 지역, 공간 조건에 맞춘 1:1 창업 상담 및 방향 설정</p>
-                    </div>
-                    <div class="relative bg-white rounded-2xl p-6 text-center shadow-sm border border-brand-beige hover:border-brand-gold transition-all">
-                        <div class="w-12 h-12 rounded-full bg-brand-green text-brand-goldSoft font-extrabold text-base flex items-center justify-center mx-auto mb-4 relative z-10 ring-4 ring-brand-gold/40">02</div>
-                        <h3 class="font-bold text-base text-brand-green mb-2">계약 및 조건 협의</h3>
-                        <p class="text-xs text-brand-muted leading-relaxed">매장 규모와 운영 형태(1인/샵인샵)에 맞춘 기기 구성 및 조건 확정</p>
-                    </div>
-                    <div class="relative bg-white rounded-2xl p-6 text-center shadow-sm border border-brand-beige hover:border-brand-gold transition-all">
-                        <div class="w-12 h-12 rounded-full bg-brand-green text-brand-goldSoft font-extrabold text-base flex items-center justify-center mx-auto mb-4 relative z-10 ring-4 ring-brand-gold/40">03</div>
-                        <h3 class="font-bold text-base text-brand-green mb-2">인테리어 & 기기 세팅</h3>
-                        <p class="text-xs text-brand-muted leading-relaxed">쾌적한 온열 힐링 동선 구성 및 전용 쑥뜸기·좌훈기 설치</p>
-                    </div>
-                    <div class="relative bg-white rounded-2xl p-6 text-center shadow-sm border border-brand-beige hover:border-brand-gold transition-all">
-                        <div class="w-12 h-12 rounded-full bg-brand-green text-brand-goldSoft font-extrabold text-base flex items-center justify-center mx-auto mb-4 relative z-10 ring-4 ring-brand-gold/40">04</div>
-                        <h3 class="font-bold text-base text-brand-green mb-2">기술·운영 교육</h3>
-                        <p class="text-xs text-brand-muted leading-relaxed">기기 사용법, 안전 수칙, 고객 응대 및 예약 운영 실무 교육</p>
-                    </div>
-                    <div class="relative bg-white rounded-2xl p-6 text-center shadow-sm border-2 border-brand-gold transition-all">
-                        <div class="w-12 h-12 rounded-full bg-brand-gold text-brand-greenDark font-extrabold text-base flex items-center justify-center mx-auto mb-4 relative z-10 ring-4 ring-brand-goldSoft">05</div>
-                        <h3 class="font-bold text-base text-brand-green mb-2">그랜드 오픈 & 사후 관리</h3>
-                        <p class="text-xs text-brand-muted leading-relaxed">정기적인 쑥봉·소모품 공급 및 지속적인 운영 지원</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 7. FAQ Accordion Section -->
-    <section id="faq" class="py-20 md:py-28 bg-brand-cream">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12 fade-up">
-                <span class="inline-block px-3 py-1 rounded-full bg-brand-goldSoft text-brand-greenDark font-bold text-xs tracking-wider mb-3">
-                    FAQ
-                </span>
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-green mb-3">
-                    자주 묻는 질문
-                </h2>
-                <p class="text-brand-muted text-sm sm:text-base">
-                    창업을 준비하시면서 가장 많이 문의하시는 내용을 모았습니다.
-                </p>
-            </div>
-
-            <div class="space-y-4 fade-up" id="faq-list">
-                <div class="faq-item bg-white rounded-2xl border border-brand-beige overflow-hidden shadow-sm">
-                    <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-green hover:text-brand-greenLight transition-colors">
-                        <span>Q. 경력이 없는 초보자도 1인 운영이 가능한가요?</span>
-                        <svg class="faq-icon w-5 h-5 shrink-0 text-brand-greenLight transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                        </svg>
+                <article class="product-card" data-category="special">
+                    <button type="button" class="product-image" data-product="9" aria-label="전신베드(쑥뜸침대) 사진 크게 보기">
+                        <img src="assets/product-9.jpg" alt="전신베드(쑥뜸침대)" loading="lazy">
                     </button>
-                    <div class="faq-content px-6">
-                        <p class="pb-5 text-sm text-brand-muted leading-relaxed border-t border-brand-beige/60 pt-4">
-                            네, 가능합니다. 기기 사용법이 직관적이고 관리 동선이 단순해 예약제 1인 샵으로도 효율적으로 운영하실 수 있으며, 오픈 전 실무 교육을 통해 처음 시작하시는 분도 안심하고 준비하실 수 있습니다.
-                        </p>
+                    <div class="product-info">
+                        <span class="product-tag">전신형</span>
+                        <h3>전신베드(쑥뜸침대)</h3>
+                        <p>누워서 편안하게 허리·어깨 및 전신 온열 케어를 받는 프리미엄 베드형 핵심 설비입니다.</p>
                     </div>
-                </div>
-
-                <div class="faq-item bg-white rounded-2xl border border-brand-beige overflow-hidden shadow-sm">
-                    <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-green hover:text-brand-greenLight transition-colors">
-                        <span>Q. 기기 및 쑥봉 등 소모품은 어떻게 공급받나요?</span>
-                        <svg class="faq-icon w-5 h-5 shrink-0 text-brand-greenLight transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                        </svg>
+                </article>
+                <!-- 10. 겸용베드(쑥뜸침대) -->
+                <article class="product-card" data-category="special">
+                    <button type="button" class="product-image" data-product="10" aria-label="겸용베드(쑥뜸침대) 사진 크게 보기">
+                        <img src="assets/product-10.jpg" alt="겸용베드(쑥뜸침대)" loading="lazy">
                     </button>
-                    <div class="faq-content px-6">
-                        <p class="pb-5 text-sm text-brand-muted leading-relaxed border-t border-brand-beige/60 pt-4">
-                            쑥뜸명가에서 10종 전용 쑥뜸기·좌훈기와 쑥봉 등 소모품을 창업 전용 조건으로 안정적으로 직공급합니다. 필요 시 언제든 간편하게 발주하실 수 있습니다.
-                        </p>
+                    <div class="product-info">
+                        <span class="product-tag">겸용형</span>
+                        <h3>겸용베드(쑥뜸침대)</h3>
+                        <p>일반 관리와 쑥뜸 온열 케어를 겸용으로 활용할 수 있는 실용적인 베드형 설비입니다.</p>
                     </div>
-                </div>
+                </article>
+            </div>
+        </section>
 
-                <div class="faq-item bg-white rounded-2xl border border-brand-beige overflow-hidden shadow-sm">
-                    <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-green hover:text-brand-greenLight transition-colors">
-                        <span>Q. 오픈 전 본사 교육 지원은 어떻게 진행되나요?</span>
-                        <svg class="faq-icon w-5 h-5 shrink-0 text-brand-greenLight transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </button>
-                    <div class="faq-content px-6">
-                        <p class="pb-5 text-sm text-brand-muted leading-relaxed border-t border-brand-beige/60 pt-4">
-                            기기별 사용법, 안전 관리 수칙, 부위별 케어 코스 구성, 고객 상담 및 운영 노하우까지 실무 중심으로 꼼꼼하게 교육해 드립니다.
-                        </p>
-                    </div>
-                </div>
+        <!-- Product Lightbox Dialog -->
+        <dialog id="product-dialog">
+            <div class="dialog-head">
+                <h3 id="dialog-name"></h3>
+                <button class="dialog-close" type="button" aria-label="닫기">×</button>
+            </div>
+            <img id="dialog-image" alt="">
+            <a class="btn primary dialog-enquire" href="#contact">이 제품 문의하기</a>
+        </dialog>
 
-                <div class="faq-item bg-white rounded-2xl border border-brand-beige overflow-hidden shadow-sm">
-                    <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-green hover:text-brand-greenLight transition-colors">
-                        <span>Q. 별도 큰 매장이 꼭 필요한가요? 점포 조건이 궁금합니다.</span>
-                        <svg class="faq-icon w-5 h-5 shrink-0 text-brand-greenLight transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </button>
-                    <div class="faq-content px-6">
-                        <p class="pb-5 text-sm text-brand-muted leading-relaxed border-t border-brand-beige/60 pt-4">
-                            큰 평수가 아니어도 가능합니다. 연기·냄새 부담을 최소화했기 때문에 소규모 단독 샵은 물론 기존 피부관리실, 체형관리실, 뷰티샵 내 샵인샵 형태로도 효율적으로 시작하실 수 있습니다.
-                        </p>
-                    </div>
+        <!-- 8. Startup Cost -->
+        <section id="cost" class="section">
+            <div class="split-head">
+                <div>
+                    <span class="eyebrow dark">STARTUP COST</span>
+                    <h2>창업 비용, 필요한 항목부터</h2>
+                </div>
+                <p>매장 규모, 임대 조건, 시설 구성에 따라 초기 비용이 달라집니다. 아래 항목을 기준으로 개별 견적과 예산 계획을 확인하세요.</p>
+            </div>
+            <div class="cost-list">
+                <div>
+                    <h3>공간 및 시설</h3>
+                    <p>임대 보증금, 임차료, 인테리어, 환기 및 안전 설비</p>
+                    <span>현장 조건에 따라 상이</span>
+                </div>
+                <div>
+                    <h3>제품 및 장비</h3>
+                    <p>쑥뜸용 제품, 관련 장비, 운영 소모품</p>
+                    <span>제품별 견적</span>
+                </div>
+                <div>
+                    <h3>교육</h3>
+                    <p>무료 기본 안내 및 희망자 대상 유료 실무교육</p>
+                    <span>선택 사항</span>
+                </div>
+                <div>
+                    <h3>브랜드 사용</h3>
+                    <p>약정에 따른 쑥뜸명가 명칭 사용</p>
+                    <span class="green">사용료 없음</span>
                 </div>
             </div>
-        </div>
-    </section>
+            <div class="subcta">
+                <p>희망 지역과 공간 규모를 알려주시면 필요한 비용 항목부터 함께 확인할 수 있습니다.</p>
+                <a class="btn primary" href="#contact">맞춤 견적 문의</a>
+            </div>
+        </section>
 
-    <!-- 8. Direct-Submission Startup Consultation Form -->
-    <section id="consult" class="py-20 md:py-28 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-brand-green rounded-[2rem] overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 fade-up">
-                <!-- 좌측 안내 패널 -->
-                <div class="lg:col-span-5 p-8 sm:p-10 lg:p-12 text-white flex flex-col justify-between relative">
-                    <div class="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-brand-gold/15 blur-2xl pointer-events-none"></div>
-                    <div class="relative z-10">
-                        <span class="inline-block px-3 py-1 rounded-full bg-white/10 border border-brand-gold/50 text-brand-goldSoft font-semibold text-xs tracking-wider mb-4">
-                            FREE CONSULTATION
-                        </span>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold mb-4 leading-snug">
-                            무료 창업 상담 신청
-                        </h2>
-                        <p class="text-white/85 text-sm leading-relaxed mb-8">
-                            희망 지역과 공간 보유 여부, 궁금한 점을 남겨주시면<br>본사 담당자가 확인 후 빠르게 1:1로 연락드리겠습니다.
-                        </p>
+        <!-- 9. Process -->
+        <section id="process" class="section">
+            <div class="center">
+                <span class="eyebrow dark">HOW TO START</span>
+                <h2>창업 준비 절차</h2>
+                <p>각 단계에서 필요한 사항을 확인하고 본인의 계획에 맞춰 진행하세요.</p>
+            </div>
+            <ol class="steps">
+                <li>
+                    <div class="step-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            <path d="M8 9h8"></path>
+                            <path d="M8 13h5"></path>
+                        </svg>
+                    </div>
+                    <b>01</b>
+                    <h3>창업 상담 및 분석</h3>
+                    <p>예산, 희망 지역, 공간 조건에 맞춘 1:1 창업 상담 및 방향 설정</p>
+                </li>
+                <li>
+                    <div class="step-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <path d="m9 15 2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <b>02</b>
+                    <h3>계약 및 조건 협의</h3>
+                    <p>매장 규모와 운영 형태(1인/샵인샵)에 맞춘 기기 구성 및 조건 확정</p>
+                </li>
+                <li>
+                    <div class="step-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                        </svg>
+                    </div>
+                    <b>03</b>
+                    <h3>인테리어 &amp; 기기 세팅</h3>
+                    <p>쾌적한 온열 힐링 동선 구성 및 전용 쑥뜸기·좌훈기 설치</p>
+                </li>
+                <li>
+                    <div class="step-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c0 2 2.7 3 6 3s6-1 6-3v-5"></path>
+                        </svg>
+                    </div>
+                    <b>04</b>
+                    <h3>기술·운영 교육</h3>
+                    <p>기기 사용법, 안전 수칙, 고객 응대 및 예약 운영 실무 교육 (선택)</p>
+                </li>
+                <li class="step-highlight">
+                    <div class="step-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 9l2-5h14l2 5"></path>
+                            <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"></path>
+                            <path d="M9 20v-6h6v6"></path>
+                            <path d="M3 9h18"></path>
+                        </svg>
+                    </div>
+                    <b>05</b>
+                    <h3>그랜드 오픈 &amp; 사후 관리</h3>
+                    <p>정기적인 쑥봉·소모품 공급 및 지속적인 운영 지원</p>
+                </li>
+            </ol>
+        </section>
 
-                        <div class="space-y-4 text-sm border-t border-white/15 pt-6">
-                            <div>
-                                <div class="text-base font-bold text-white">쑥뜸명가</div>
-                                <p class="text-xs text-white/70 hidden sm:block mt-0.5">전통 쑥뜸·온열 힐링 샵 창업 안내</p>
-                            </div>
-                            <div>
-                                <div class="text-brand-gold text-xs font-semibold mb-0.5">대표 전화</div>
-                                <a href="tel:1600-7886" class="text-xl font-extrabold hover:text-brand-gold transition-colors">1600-7886</a>
-                            </div>
-                            <div>
-                                <div class="text-brand-gold text-xs font-semibold mb-0.5">이메일</div>
-                                <a href="mailto:wondermedi@naver.com" class="hover:text-brand-gold transition-colors">wondermedi@naver.com</a>
-                            </div>
-                            <div>
-                                <div class="text-brand-gold text-xs font-semibold mb-0.5">사업장 주소</div>
-                                <div class="text-white/90">서울특별시 송파구 충민로 10 (문정동) 가든파이브툴 3층 D-19호</div>
-                            </div>
-                            <div>
-                                <div class="text-brand-gold text-xs font-semibold mb-0.5">CS 상담시간</div>
-                                <div class="text-white/90">평일 10:00 ~ 17:00</div>
-                            </div>
+        <!-- 12. FAQ -->
+        <section id="faq" class="section faq">
+            <div>
+                <span class="eyebrow dark">FAQ</span>
+                <h2>자주 묻는 질문</h2>
+                <p>창업 전 궁금한 점을 확인해 보세요.</p>
+            </div>
+            <div class="faq-list">
+                <details>
+                    <summary>브랜드 사용료가 있나요?</summary>
+                    <p>브랜드 명칭 사용료는 별도로 받지 않는 방식입니다. 실제 사용 범위와 기간 등은 체결하는 약정에 따릅니다.</p>
+                </details>
+                <details>
+                    <summary>경력이 없는 초보자도 1인 운영이 가능한가요?</summary>
+                    <p>네, 가능합니다. 기기 사용법이 직관적이고 관리 동선이 단순해 예약제 1인 샵으로도 효율적으로 운영하실 수 있으며, 희망자에 한해 오픈 전 선택형 실무 교육을 통해 처음 시작하시는 분도 안심하고 준비하실 수 있습니다.</p>
+                </details>
+                <details>
+                    <summary>큰 매장이 필요한가요? 점포 조건이 궁금합니다.</summary>
+                    <p>큰 평수가 아니어도 충분히 가능합니다. 배기 시스템을 갖추고 무연쑥봉을 활용하면 연기·냄새 부담을 줄일 수 있어, 소규모 단독 샵은 물론 기존 피부·체형관리실이나 뷰티샵 내 샵인샵 형태로도 효율적으로 시작하실 수 있습니다.</p>
+                </details>
+                <details>
+                    <summary>교육은 반드시 받아야 하나요?</summary>
+                    <p>유료 실무교육은 희망자에 한해 선택할 수 있습니다.</p>
+                </details>
+                <details>
+                    <summary>창업 비용은 얼마인가요?</summary>
+                    <p>매장 임대 조건, 시설 규모, 선택한 제품 및 장비 등에 따라 달라집니다. 확인되지 않은 정액 비용 대신 개별 견적을 안내합니다.</p>
+                </details>
+                <details>
+                    <summary>실내 연기나 냄새 관리가 어렵지 않나요?</summary>
+                    <p>연기를 외부로 배출하는 배기 시스템을 갖춰 쾌적하게 운영할 수 있으며, 환경에 따라 연기·냄새가 적은 무연쑥봉을 함께 사용하실 수 있습니다.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- 12. Contact -->
+        <section id="contact" class="contact">
+            <div class="contact-inner">
+                <div>
+                    <span class="eyebrow">FREE CONSULTATION</span>
+                    <h2>창업 상담</h2>
+                    <p>희망 지역과 공간 보유 여부, 궁금한 점을 남겨주시면 본사 담당자가 확인 후 빠르게 1:1로 연락드리겠습니다.</p>
+                    <hr class="contact-divider">
+                    <div class="contact-brand">
+                        <strong>쑥뜸명가</strong>
+                        <span>전통 쑥뜸·온열 힐링 샵 창업 안내</span>
+                    </div>
+                    <div class="contact-links">
+                        <div class="contact-info-item">
+                            <span class="contact-label">대표 전화</span>
+                            <a class="contact-phone" href="tel:16007886">1600-7886</a>
+                        </div>
+                        <div class="contact-info-item">
+                            <span class="contact-label">이메일</span>
+                            <a href="mailto:wondermedi@naver.com">wondermedi@naver.com</a>
+                        </div>
+                        <div class="contact-info-item">
+                            <span class="contact-label">사업장 주소</span>
+                            <span>서울특별시 송파구 충민로 10 (문정동) 가든파이브툴 3층 D-19호</span>
+                        </div>
+                        <div class="contact-info-item">
+                            <span class="contact-label">CS 상담시간</span>
+                            <span>평일 10:00 ~ 17:00</span>
                         </div>
                     </div>
                 </div>
-
-                <!-- 우측 폼 패널 -->
-                <div class="lg:col-span-7 bg-brand-cream p-8 sm:p-10 lg:p-12">
-                    <form id="consult-form" action="https://formspree.io/f/maejvwal" method="POST" class="space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label for="name" class="block text-sm font-bold text-brand-green mb-1.5">성함 <span class="text-red-500">*</span></label>
-                                <input type="text" id="name" name="name" required placeholder="성함을 입력해 주세요"
-                                    class="w-full px-4 py-3 rounded-xl bg-white border border-brand-beige focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/30 outline-none text-sm transition-all">
-                            </div>
-                            <div>
-                                <label for="phone" class="block text-sm font-bold text-brand-green mb-1.5">연락처 <span class="text-red-500">*</span></label>
-                                <input type="tel" id="phone" name="phone" required placeholder="010-0000-0000"
-                                    class="w-full px-4 py-3 rounded-xl bg-white border border-brand-beige focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/30 outline-none text-sm transition-all">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label for="region" class="block text-sm font-bold text-brand-green mb-1.5">창업 희망 지역 <span class="text-red-500">*</span></label>
-                                <input type="text" id="region" name="region" required placeholder="예: 서울 송파구, 경기 광주시"
-                                    class="w-full px-4 py-3 rounded-xl bg-white border border-brand-beige focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/30 outline-none text-sm transition-all">
-                            </div>
-                            <div>
-                                <label for="space" class="block text-sm font-bold text-brand-green mb-1.5">점포(공간) 보유 여부 <span class="text-red-500">*</span></label>
-                                <select id="space" name="space" required
-                                    class="w-full px-4 py-3 rounded-xl bg-white border border-brand-beige focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/30 outline-none text-sm transition-all">
-                                    <option value="">선택해 주세요</option>
-                                    <option value="점포 보유 중 (기존 샵 포함)">점포 보유 중 (기존 샵 포함)</option>
-                                    <option value="임대 예정 (알아보는 중)">임대 예정 (알아보는 중)</option>
-                                    <option value="샵인샵(기존 매장 내 일부 공간)">샵인샵(기존 매장 내 일부 공간)</option>
-                                    <option value="아직 미정 (상담 후 결정)">아직 미정 (상담 후 결정)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="budget" class="block text-sm font-bold text-brand-green mb-1.5">희망 창업 형태 / 예산대</label>
-                            <select id="budget" name="budget"
-                                class="w-full px-4 py-3 rounded-xl bg-white border border-brand-beige focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/30 outline-none text-sm transition-all">
-                                <option value="1인 소자본 운영">1인 소자본 운영</option>
-                                <option value="다인 · 전문 센터형">다인 · 전문 센터형</option>
-                                <option value="기존 업종 전환 / 샵인샵">기존 업종 전환 / 샵인샵</option>
-                                <option value="상담 후 결정">상담 후 결정</option>
+                <form id="form" action="https://formspree.io/f/maejvwal" method="POST">
+                    <div class="form-row">
+                        <label><span class="label-text">성함<em>*</em></span>
+                            <input name="name" autocomplete="name" required placeholder="성함을 입력해 주세요">
+                        </label>
+                        <label><span class="label-text">연락처<em>*</em></span>
+                            <input name="phone" type="tel" autocomplete="tel" pattern="[0-9+\(\) \-]{8,20}" required placeholder="010-0000-0000">
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <label><span class="label-text">창업 희망 지역<em>*</em></span>
+                            <input name="region" required placeholder="예: 서울 송파구, 경기 광주시">
+                        </label>
+                        <label><span class="label-text">점포(공간) 보유 여부<em>*</em></span>
+                            <select name="space_status" required>
+                                <option value="" disabled selected>선택해 주세요</option>
+                                <option value="보유 중 (기존 매장 샵인샵)">보유 중 (기존 매장 샵인샵)</option>
+                                <option value="보유 중 (신규 오픈)">보유 중 (신규 오픈)</option>
+                                <option value="임대 예정 / 알아보는 중">임대 예정 / 알아보는 중</option>
+                                <option value="아직 미정">아직 미정</option>
                             </select>
-                        </div>
-
-                        <div>
-                            <label for="message" class="block text-sm font-bold text-brand-green mb-1.5">문의 내용</label>
-                            <textarea id="message" name="message" rows="4" placeholder="관심 있는 기기, 오픈 희망 시기, 상담 편한 시간 등을 자유롭게 적어주세요."
-                                class="w-full px-4 py-3 rounded-xl bg-white border border-brand-beige focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/30 outline-none text-sm transition-all resize-none"></textarea>
-                        </div>
-
-                        <div class="flex items-start gap-2.5 pt-1">
-                            <input type="checkbox" id="privacy" name="privacy" required class="mt-1 w-4 h-4 rounded border-brand-beige text-brand-green accent-brand-green cursor-pointer">
-                            <label for="privacy" class="text-xs text-brand-muted leading-relaxed cursor-pointer">
-                                <strong class="text-brand-charcoal">[필수]</strong> 개인정보 수집 및 이용에 동의합니다. (수집 항목: 성함, 연락처, 희망 지역, 점포 보유 여부, 문의 내용 / 목적: 창업 상담 안내)
-                            </label>
-                        </div>
-
-                        <!-- 전송 실패 시 오류 안내 영역 -->
-                        <div id="form-error" class="hidden rounded-xl bg-red-50 border border-red-200 p-4 text-xs text-red-700 leading-relaxed">
-                            일시적인 오류로 신청 전송에 실패했습니다. 아래 직통 연락처로 문의해 주세요.<br>
-                            <strong>전화:</strong> <a href="tel:1600-7886" class="underline">1600-7886</a> |
-                            <strong>이메일:</strong> <a href="mailto:wondermedi@naver.com" class="underline">wondermedi@naver.com</a>
-                        </div>
-
-                        <button id="submit-btn" type="submit" class="w-full py-4 rounded-xl bg-brand-gold hover:bg-brand-goldHover text-brand-greenDark font-extrabold text-base shadow-md hover:shadow-lg transition-all ring-1 ring-brand-gold/60 disabled:opacity-60 disabled:cursor-not-allowed">
-                            무료 창업 상담 신청하기
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 9. Footer -->
-    <footer class="bg-brand-greenDark text-white/85 py-12 border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-white/15">
-                <div class="flex items-center gap-4">
-                    <div class="bg-white rounded-xl px-3.5 py-2 shadow-sm">
-                        <img src="Untitled-1.png" alt="쑥뜸명가" class="h-8 w-auto object-contain"
-                             onerror="this.classList.add('hidden','broken-img');">
-                        <span class="logo-fallback font-bold text-brand-green text-sm">쑥뜸명가</span>
+                        </label>
                     </div>
-                    <p class="text-xs text-white/70 hidden sm:block">전통 쑥뜸·온열 힐링 샵 창업 및 지점 개설 안내</p>
-                </div>
-                <a href="https://moxakorea.kr/" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
-                    <span>공식 쇼핑몰 바로가기</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                    </svg>
-                </a>
+                    <label>희망 창업 형태 / 예산대
+                        <select name="stage">
+                            <option value="1인 소자본 운영">1인 소자본 운영</option>
+                            <option value="다인 · 전문 센터형">다인 · 전문 센터형</option>
+                            <option value="기존 업종 전환 / 샵인샵">기존 업종 전환 / 샵인샵</option>
+                            <option value="상담 후 결정">상담 후 결정</option>
+                        </select>
+                    </label>
+                    <label>문의 내용
+                        <textarea name="message" id="inquiry-message" rows="4" placeholder="관심 있는 기기, 오픈 희망 시기, 상담 편한 시간 등을 자유롭게 적어주세요."></textarea>
+                    </label>
+                    <label class="check">
+                        <input type="checkbox" name="privacy" required>
+                        <span>[필수] 개인정보 수집 및 이용에 동의합니다. (수집 항목: 성함, 연락처, 희망 지역, 점포 보유 여부, 문의 내용 / 목적: 창업 상담 안내)</span>
+                    </label>
+                    <button type="submit" id="submit-btn" class="btn primary full">창업 상담 신청하기</button>
+                    <div id="result" role="status" hidden></div>
+                </form>
             </div>
-            <div class="pt-6 text-xs text-white/70 space-y-1.5 leading-relaxed">
-                <p>상호: 원더메디 (쑥뜸명가) | 대표자명: 장상민 | 사업자등록번호: 287-14-02446 | 통신판매업신고번호: 제2024-서울송파-2534호</p>
-                <p>사업장 주소: 서울특별시 송파구 충민로 10 (문정동) 가든파이브툴 3층 D-19호</p>
-                <p>대표 전화: 1600-7886 | 이메일: wondermedi@naver.com | CS 상담시간: 평일 10:00 ~ 17:00</p>
-                <p class="pt-2 text-white/45">© 쑥뜸명가. All Rights Reserved.</p>
-            </div>
+        </section>
+    </main>
+
+    <!-- 14. Footer -->
+    <footer>
+        <div class="foot-inner">
+            <a class="brand" href="#home">
+                <span class="official-brand">
+                    <img src="assets/logo.png" alt="쑥뜸명가">
+                    <small>창업센터</small>
+                </span>
+            </a>
+            <p>
+                상호: 원더메디 (쑥뜸명가) | 대표자 장상민<br>
+                사업자등록번호 287-14-02446 | 통신판매업신고 제2024-서울송파-2534호<br>
+                서울특별시 송파구 충민로 10 (문정동) 가든파이브툴 3층 D-19호<br>
+                대표 전화 1600-7886 · 상담시간 평일 10:00 ~ 17:00 · wondermedi@naver.com
+            </p>
+            <a class="official-mall-btn" href="https://moxakorea.kr" target="_blank" rel="noopener noreferrer" style="background: rgba(53, 92, 71, 0.9); color: #ffffff;">
+                공식 쇼핑몰 바로가기
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+            </a>
         </div>
+        <div class="copyright">© 쑥뜸명가 창업센터. All Rights Reserved.</div>
     </footer>
 
-    <!-- 10. Floating Quick-Contact Bar (PC & Mobile) -->
-    <!-- PC 우측 하단 플로팅 바 -->
-    <div class="hidden md:flex fixed bottom-7 right-7 z-40 flex-col gap-2.5">
-        <a href="tel:1600-7886" class="flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-white text-brand-green font-bold text-sm shadow-xl border border-brand-beige hover:border-brand-gold transition-all hover:-translate-y-0.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-            전화 상담 1600-7886
-        </a>
-        <a href="#consult" class="flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-brand-gold hover:bg-brand-goldHover text-brand-greenDark font-extrabold text-sm shadow-xl transition-all hover:-translate-y-0.5 ring-1 ring-brand-goldSoft">
-            무료 상담 신청
-        </a>
-    </div>
-
-    <!-- 모바일 하단 고정 바 -->
-    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-brand-beige p-2.5 grid grid-cols-2 gap-2.5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
-        <a href="tel:1600-7886" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-brand-cream text-brand-green font-bold text-sm border border-brand-beige">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-            </svg>
+    <!-- Floating CTA -->
+    <div class="floating-cta" aria-label="빠른 상담 메뉴">
+        <a href="tel:1600-7886" class="float-btn float-tel">
+            <span class="float-dot" aria-hidden="true"></span>
             전화 상담
         </a>
-        <a href="#consult" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-brand-gold text-brand-greenDark font-extrabold text-sm">
-            무료 상담 신청
-        </a>
     </div>
 
-    <!-- 접수 완료 모달 -->
-    <div id="success-modal" class="hidden fixed inset-0 z-[100] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl">
-            <div class="w-16 h-16 rounded-full bg-brand-goldSoft text-brand-greenDark flex items-center justify-center mx-auto mb-5">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                </svg>
-            </div>
-            <h3 class="text-2xl font-extrabold text-brand-green mb-2">상담 신청이 접수되었습니다</h3>
-            <p class="text-sm text-brand-muted leading-relaxed mb-6">
-                소중한 문의 감사합니다.<br>담당자가 확인 후 남겨주신 연락처로 빠르게 안내드리겠습니다.<br>
-                <span class="text-xs text-brand-green font-semibold mt-1 block">(빠른 문의: 1600-7886)</span>
-            </p>
-            <button id="close-modal-btn" type="button" class="w-full py-3.5 rounded-xl bg-brand-green hover:bg-brand-greenLight text-white font-bold transition-colors">
-                확인
-            </button>
-        </div>
-    </div>
-
-    <!-- 인터랙션 스크립트 -->
     <script>
-        // Formspree 실제 수신 엔드포인트 (wondermedi@naver.com)
-        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/maejvwal';
-
         document.addEventListener('DOMContentLoaded', () => {
-            // 1. 모바일 메뉴 토글
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-
-            if (mobileMenuBtn && mobileMenu) {
-                mobileMenuBtn.addEventListener('click', () => {
-                    mobileMenu.classList.toggle('hidden');
+            // 1. 모바일 네비게이션 토글
+            const navToggle = document.querySelector('.nav-toggle');
+            const nav = document.getElementById('nav');
+            if (navToggle && nav) {
+                navToggle.addEventListener('click', () => {
+                    const isOpen = nav.classList.toggle('open');
+                    navToggle.setAttribute('aria-expanded', String(isOpen));
                 });
-                mobileLinks.forEach(link => {
+                nav.querySelectorAll('a').forEach(link => {
                     link.addEventListener('click', () => {
-                        mobileMenu.classList.add('hidden');
+                        nav.classList.remove('open');
+                        navToggle.setAttribute('aria-expanded', 'false');
                     });
                 });
             }
 
-            // 2. 스크롤 등장 애니메이션
-            const fadeEls = document.querySelectorAll('.fade-up');
-            if ('IntersectionObserver' in window && fadeEls.length > 0) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visible');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.1 });
-
-                fadeEls.forEach(el => observer.observe(el));
-            } else {
-                fadeEls.forEach(el => el.classList.add('visible'));
-            }
-
-            // 3. 제품 카테고리 필터 탭
-            const tabBtns = document.querySelectorAll('.tab-btn');
-            const productCards = document.querySelectorAll('.product-card');
-
-            tabBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    tabBtns.forEach(b => {
-                        b.classList.remove('active', 'bg-brand-gold', 'text-brand-greenDark', 'font-bold', 'shadow-sm', 'ring-1', 'ring-brand-gold/60');
-                        b.classList.add('bg-white', 'text-brand-charcoal', 'font-semibold', 'border', 'border-brand-beige');
-                    });
-                    btn.classList.add('active', 'bg-brand-gold', 'text-brand-greenDark', 'font-bold', 'shadow-sm', 'ring-1', 'ring-brand-gold/60');
-                    btn.classList.remove('bg-white', 'font-semibold', 'border', 'border-brand-beige');
-
-                    const filter = btn.getAttribute('data-filter');
-                    productCards.forEach(card => {
-                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                            card.classList.remove('hidden');
-                        } else {
-                            card.classList.add('hidden');
-                        }
-                    });
-                });
-            });
-
-            // 4. FAQ 아코디언
-            const faqItems = document.querySelectorAll('.faq-item');
-            faqItems.forEach(item => {
-                const toggleBtn = item.querySelector('.faq-toggle');
-                if (toggleBtn) {
-                    toggleBtn.addEventListener('click', () => {
-                        const isActive = item.classList.contains('active');
-                        faqItems.forEach(other => other.classList.remove('active'));
-                        if (!isActive) {
-                            item.classList.add('active');
-                        }
-                    });
-                }
-            });
-
-            // 5. 창업 상담 폼 직접 전송 (Formspree)
-            const consultForm = document.getElementById('consult-form');
-            const submitBtn = document.getElementById('submit-btn');
-            const formError = document.getElementById('form-error');
-            const successModal = document.getElementById('success-modal');
-            const closeModalBtn = document.getElementById('close-modal-btn');
-
-            if (consultForm && submitBtn) {
-                consultForm.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    if (formError) formError.classList.add('hidden');
-
-                    const originalText = submitBtn.textContent;
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = '전송 중입니다...';
-
-                    try {
-                        const formData = new FormData(consultForm);
-                        const response = await fetch(FORMSPREE_ENDPOINT, {
-                            method: 'POST',
-                            body: formData,
-                            headers: { 'Accept': 'application/json' }
-                        });
-
-                        if (response.ok) {
-                            if (successModal) successModal.classList.remove('hidden');
-                            consultForm.reset();
-                        } else if (formError) {
-                            formError.classList.remove('hidden');
-                        }
-                    } catch (err) {
-                        if (formError) formError.classList.remove('hidden');
-                    } finally {
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = originalText;
-                    }
-                });
-            }
-
-            if (closeModalBtn && successModal) {
-                closeModalBtn.addEventListener('click', () => {
-                    successModal.classList.add('hidden');
-                });
-            }
-            if (successModal) {
-                successModal.addEventListener('click', (e) => {
-                    if (e.target === successModal) {
-                        successModal.classList.add('hidden');
-                    }
-                });
-            }
-
-            // 6. 유튜브 임베드 처리 (실제 HTTPS/HTTP 도메인 접속 시 iframe 플레이어로 자동 전환)
+            // 2. 유튜브 영상 임베드 (실제 HTTPS/HTTP 도메인에서만 iframe 렌더링, 로컬·미리보기는 썸네일 Fallback 유지)
             const ytWrap = document.getElementById('youtube-player-wrap');
-            if (ytWrap && window.self === window.top && /^https?:$/.test(window.location.protocol)) {
+            const host = window.location.hostname;
+            const isLocalOrPreview = !/^https?:$/.test(window.location.protocol) ||
+                                     host === 'localhost' ||
+                                     host === '127.0.0.1' ||
+                                     host === '' ||
+                                     window.self !== window.top;
+            if (ytWrap && !isLocalOrPreview) {
                 ytWrap.innerHTML = `
                     <iframe
-                        class="w-full h-full"
                         src="https://www.youtube.com/embed/iZp1nws5zKg?rel=0"
                         title="쑥뜸명가 소개 영상"
-                        frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin-when-cross-origin"
                         allowfullscreen>
                     </iframe>
                 `;
+            }
+
+            // 3. 제품 카테고리 필터
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.setAttribute('aria-pressed', 'false'));
+                    btn.setAttribute('aria-pressed', 'true');
+                    const filter = btn.getAttribute('data-filter');
+                    productCards.forEach(card => {
+                        const match = filter === 'all' || card.getAttribute('data-category') === filter;
+                        card.hidden = !match;
+                    });
+                });
+            });
+
+            // 4. 제품 사진 확대 모달 (dialog) 및 문의 내용 자동 입력
+            const dialog = document.getElementById('product-dialog');
+            const dialogName = document.getElementById('dialog-name');
+            const dialogImage = document.getElementById('dialog-image');
+            const dialogClose = document.querySelector('.dialog-close');
+            const dialogEnquire = document.querySelector('.dialog-enquire');
+            const inquiryMessage = document.getElementById('inquiry-message');
+            let selectedProductName = '';
+
+            function fillEnquiryText(name) {
+                if (!inquiryMessage || !name) return;
+                const prefix = `[제품 견적 문의] ${name} 관련 사양 및 견적을 문의드립니다.`;
+                if (!inquiryMessage.value.includes(name)) {
+                    inquiryMessage.value = inquiryMessage.value ? `${prefix}\n${inquiryMessage.value}` : prefix;
+                }
+            }
+
+            document.querySelectorAll('.product-image').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const card = btn.closest('.product-card');
+                    const img = btn.querySelector('img');
+                    const titleEl = card ? card.querySelector('h3') : null;
+                    if (!dialog || !img || !titleEl) return;
+                    selectedProductName = titleEl.textContent.trim();
+                    dialogName.textContent = selectedProductName;
+                    dialogImage.src = img.src;
+                    dialogImage.alt = selectedProductName;
+                    if (typeof dialog.showModal === 'function') {
+                        dialog.showModal();
+                    }
+                });
+            });
+
+            if (dialogClose && dialog) {
+                dialogClose.addEventListener('click', () => dialog.close());
+                dialog.addEventListener('click', (e) => {
+                    if (e.target === dialog) dialog.close();
+                });
+            }
+
+            if (dialogEnquire && dialog) {
+                dialogEnquire.addEventListener('click', () => {
+                    fillEnquiryText(selectedProductName);
+                    dialog.close();
+                });
+            }
+
+            document.querySelectorAll('.product-enquire').forEach(link => {
+                link.addEventListener('click', () => {
+                    const name = link.getAttribute('data-enquiry');
+                    fillEnquiryText(name);
+                });
+            });
+
+            // 5. Formspree 비동기 상담 폼 전송
+            const form = document.getElementById('form');
+            const submitBtn = document.getElementById('submit-btn');
+            const resultBox = document.getElementById('result');
+
+            if (form && submitBtn && resultBox) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const originalText = submitBtn.textContent;
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = '전송 중...';
+                    resultBox.hidden = true;
+                    resultBox.className = '';
+
+                    try {
+                        const response = await fetch(form.action, {
+                            method: form.method,
+                            body: new FormData(form),
+                            headers: { 'Accept': 'application/json' }
+                        });
+
+                        if (response.ok) {
+                            resultBox.className = 'success';
+                            resultBox.textContent = '상담 신청이 정상적으로 접수되었습니다. 담당자가 확인 후 빠르게 연락드리겠습니다.';
+                            resultBox.hidden = false;
+                            form.reset();
+                        } else {
+                            throw new Error('Form submission failed');
+                        }
+                    } catch (err) {
+                        resultBox.className = 'error';
+                        resultBox.textContent = '전송 중 일시적인 오류가 발생했습니다. 대표 전화(1600-7886) 또는 이메일(wondermedi@naver.com)로 문의해 주세요.';
+                        resultBox.hidden = false;
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalText;
+                    }
+                });
             }
         });
     </script>
